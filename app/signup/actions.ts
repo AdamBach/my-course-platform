@@ -4,6 +4,8 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { db } from "@/src/lib/db";
 import { getSession } from "@/src/lib/auth";
+import { triggerAutomation } from "@/src/lib/nurture-engine";
+import { trackEvent } from "@/src/lib/tracking";
 
 export type SignupState = { error: string } | null;
 
@@ -39,6 +41,9 @@ export async function signupAction(
   session.userId = user.id;
   session.role = user.role;
   await session.save();
+
+  trackEvent(user.id, "signup");
+  void triggerAutomation("signup", user.id);
 
   redirect("/portal");
 }

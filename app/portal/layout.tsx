@@ -27,6 +27,12 @@ export default async function PortalLayout({
           </Link>
           <div className="flex items-center gap-4">
             <span className="text-sm text-slate-400">{user.name}</span>
+            <Link
+              href="/portal/skills"
+              className="text-sm text-slate-400 transition hover:text-white"
+            >
+              Skills
+            </Link>
             <form action={signOutAction}>
               <button
                 type="submit"

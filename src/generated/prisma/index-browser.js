@@ -131,6 +131,15 @@ exports.Prisma.UserScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.BehaviorEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  event: 'event',
+  lessonId: 'lessonId',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.ModuleScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -158,9 +167,40 @@ exports.Prisma.LessonProgressScalarFieldEnum = {
   timeSpent: 'timeSpent'
 };
 
+exports.Prisma.EmailTemplateScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  channel: 'channel',
+  triggerEvent: 'triggerEvent',
+  subject: 'subject',
+  html: 'html',
+  delayDays: 'delayDays',
+  active: 'active',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SettingScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SendLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  templateSlug: 'templateSlug',
+  sentAt: 'sentAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -173,12 +213,22 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+
 
 exports.Prisma.ModelName = {
   User: 'User',
+  BehaviorEvent: 'BehaviorEvent',
   Module: 'Module',
   Lesson: 'Lesson',
-  LessonProgress: 'LessonProgress'
+  LessonProgress: 'LessonProgress',
+  EmailTemplate: 'EmailTemplate',
+  Setting: 'Setting',
+  SendLog: 'SendLog'
 };
 
 /**

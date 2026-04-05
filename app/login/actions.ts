@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { db } from "@/src/lib/db";
 import { getSession } from "@/src/lib/auth";
+import { trackEvent } from "@/src/lib/tracking";
 
 export type LoginState = { error: string } | null;
 
@@ -32,6 +33,8 @@ export async function loginAction(
   session.userId = user.id;
   session.role = user.role;
   await session.save();
+
+  trackEvent(user.id, "login");
 
   redirect("/portal");
 }

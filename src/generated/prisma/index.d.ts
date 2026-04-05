@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model BehaviorEvent
+ * 
+ */
+export type BehaviorEvent = $Result.DefaultSelection<Prisma.$BehaviorEventPayload>
+/**
  * Model Module
  * 
  */
@@ -33,6 +38,21 @@ export type Lesson = $Result.DefaultSelection<Prisma.$LessonPayload>
  * 
  */
 export type LessonProgress = $Result.DefaultSelection<Prisma.$LessonProgressPayload>
+/**
+ * Model EmailTemplate
+ * 
+ */
+export type EmailTemplate = $Result.DefaultSelection<Prisma.$EmailTemplatePayload>
+/**
+ * Model Setting
+ * 
+ */
+export type Setting = $Result.DefaultSelection<Prisma.$SettingPayload>
+/**
+ * Model SendLog
+ * 
+ */
+export type SendLog = $Result.DefaultSelection<Prisma.$SendLogPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -166,6 +186,16 @@ export class PrismaClient<
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.behaviorEvent`: Exposes CRUD operations for the **BehaviorEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BehaviorEvents
+    * const behaviorEvents = await prisma.behaviorEvent.findMany()
+    * ```
+    */
+  get behaviorEvent(): Prisma.BehaviorEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.module`: Exposes CRUD operations for the **Module** model.
     * Example usage:
     * ```ts
@@ -194,6 +224,36 @@ export class PrismaClient<
     * ```
     */
   get lessonProgress(): Prisma.LessonProgressDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.emailTemplate`: Exposes CRUD operations for the **EmailTemplate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmailTemplates
+    * const emailTemplates = await prisma.emailTemplate.findMany()
+    * ```
+    */
+  get emailTemplate(): Prisma.EmailTemplateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.setting`: Exposes CRUD operations for the **Setting** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Settings
+    * const settings = await prisma.setting.findMany()
+    * ```
+    */
+  get setting(): Prisma.SettingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sendLog`: Exposes CRUD operations for the **SendLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SendLogs
+    * const sendLogs = await prisma.sendLog.findMany()
+    * ```
+    */
+  get sendLog(): Prisma.SendLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -629,9 +689,13 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    BehaviorEvent: 'BehaviorEvent',
     Module: 'Module',
     Lesson: 'Lesson',
-    LessonProgress: 'LessonProgress'
+    LessonProgress: 'LessonProgress',
+    EmailTemplate: 'EmailTemplate',
+    Setting: 'Setting',
+    SendLog: 'SendLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -647,7 +711,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "module" | "lesson" | "lessonProgress"
+      modelProps: "user" | "behaviorEvent" | "module" | "lesson" | "lessonProgress" | "emailTemplate" | "setting" | "sendLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -722,6 +786,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      BehaviorEvent: {
+        payload: Prisma.$BehaviorEventPayload<ExtArgs>
+        fields: Prisma.BehaviorEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BehaviorEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BehaviorEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>
+          }
+          findFirst: {
+            args: Prisma.BehaviorEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BehaviorEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>
+          }
+          findMany: {
+            args: Prisma.BehaviorEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>[]
+          }
+          create: {
+            args: Prisma.BehaviorEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>
+          }
+          createMany: {
+            args: Prisma.BehaviorEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BehaviorEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>[]
+          }
+          delete: {
+            args: Prisma.BehaviorEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>
+          }
+          update: {
+            args: Prisma.BehaviorEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.BehaviorEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BehaviorEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BehaviorEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.BehaviorEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BehaviorEventPayload>
+          }
+          aggregate: {
+            args: Prisma.BehaviorEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBehaviorEvent>
+          }
+          groupBy: {
+            args: Prisma.BehaviorEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BehaviorEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BehaviorEventCountArgs<ExtArgs>
+            result: $Utils.Optional<BehaviorEventCountAggregateOutputType> | number
           }
         }
       }
@@ -947,6 +1085,228 @@ export namespace Prisma {
           }
         }
       }
+      EmailTemplate: {
+        payload: Prisma.$EmailTemplatePayload<ExtArgs>
+        fields: Prisma.EmailTemplateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmailTemplateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmailTemplateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>
+          }
+          findFirst: {
+            args: Prisma.EmailTemplateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmailTemplateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>
+          }
+          findMany: {
+            args: Prisma.EmailTemplateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>[]
+          }
+          create: {
+            args: Prisma.EmailTemplateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>
+          }
+          createMany: {
+            args: Prisma.EmailTemplateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmailTemplateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>[]
+          }
+          delete: {
+            args: Prisma.EmailTemplateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>
+          }
+          update: {
+            args: Prisma.EmailTemplateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>
+          }
+          deleteMany: {
+            args: Prisma.EmailTemplateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmailTemplateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmailTemplateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>[]
+          }
+          upsert: {
+            args: Prisma.EmailTemplateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailTemplatePayload>
+          }
+          aggregate: {
+            args: Prisma.EmailTemplateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmailTemplate>
+          }
+          groupBy: {
+            args: Prisma.EmailTemplateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmailTemplateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmailTemplateCountArgs<ExtArgs>
+            result: $Utils.Optional<EmailTemplateCountAggregateOutputType> | number
+          }
+        }
+      }
+      Setting: {
+        payload: Prisma.$SettingPayload<ExtArgs>
+        fields: Prisma.SettingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SettingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SettingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>
+          }
+          findFirst: {
+            args: Prisma.SettingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SettingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>
+          }
+          findMany: {
+            args: Prisma.SettingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>[]
+          }
+          create: {
+            args: Prisma.SettingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>
+          }
+          createMany: {
+            args: Prisma.SettingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SettingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>[]
+          }
+          delete: {
+            args: Prisma.SettingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>
+          }
+          update: {
+            args: Prisma.SettingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>
+          }
+          deleteMany: {
+            args: Prisma.SettingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SettingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SettingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>[]
+          }
+          upsert: {
+            args: Prisma.SettingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SettingPayload>
+          }
+          aggregate: {
+            args: Prisma.SettingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSetting>
+          }
+          groupBy: {
+            args: Prisma.SettingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SettingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SettingCountArgs<ExtArgs>
+            result: $Utils.Optional<SettingCountAggregateOutputType> | number
+          }
+        }
+      }
+      SendLog: {
+        payload: Prisma.$SendLogPayload<ExtArgs>
+        fields: Prisma.SendLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SendLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SendLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>
+          }
+          findFirst: {
+            args: Prisma.SendLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SendLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>
+          }
+          findMany: {
+            args: Prisma.SendLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>[]
+          }
+          create: {
+            args: Prisma.SendLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>
+          }
+          createMany: {
+            args: Prisma.SendLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SendLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>[]
+          }
+          delete: {
+            args: Prisma.SendLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>
+          }
+          update: {
+            args: Prisma.SendLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.SendLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SendLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SendLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.SendLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SendLogPayload>
+          }
+          aggregate: {
+            args: Prisma.SendLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSendLog>
+          }
+          groupBy: {
+            args: Prisma.SendLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SendLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SendLogCountArgs<ExtArgs>
+            result: $Utils.Optional<SendLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1056,9 +1416,13 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    behaviorEvent?: BehaviorEventOmit
     module?: ModuleOmit
     lesson?: LessonOmit
     lessonProgress?: LessonProgressOmit
+    emailTemplate?: EmailTemplateOmit
+    setting?: SettingOmit
+    sendLog?: SendLogOmit
   }
 
   /* Types for Logging */
@@ -1140,10 +1504,14 @@ export namespace Prisma {
 
   export type UserCountOutputType = {
     lessonProgress: number
+    behaviorEvents: number
+    sendLogs: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     lessonProgress?: boolean | UserCountOutputTypeCountLessonProgressArgs
+    behaviorEvents?: boolean | UserCountOutputTypeCountBehaviorEventsArgs
+    sendLogs?: boolean | UserCountOutputTypeCountSendLogsArgs
   }
 
   // Custom InputTypes
@@ -1162,6 +1530,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountLessonProgressArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LessonProgressWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountBehaviorEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BehaviorEventWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSendLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SendLogWhereInput
   }
 
 
@@ -1420,6 +1802,8 @@ export namespace Prisma {
     role?: boolean
     createdAt?: boolean
     lessonProgress?: boolean | User$lessonProgressArgs<ExtArgs>
+    behaviorEvents?: boolean | User$behaviorEventsArgs<ExtArgs>
+    sendLogs?: boolean | User$sendLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1459,6 +1843,8 @@ export namespace Prisma {
   export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phone" | "passwordHash" | "contactMethod" | "role" | "createdAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     lessonProgress?: boolean | User$lessonProgressArgs<ExtArgs>
+    behaviorEvents?: boolean | User$behaviorEventsArgs<ExtArgs>
+    sendLogs?: boolean | User$sendLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1468,6 +1854,8 @@ export namespace Prisma {
     name: "User"
     objects: {
       lessonProgress: Prisma.$LessonProgressPayload<ExtArgs>[]
+      behaviorEvents: Prisma.$BehaviorEventPayload<ExtArgs>[]
+      sendLogs: Prisma.$SendLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -1873,6 +2261,8 @@ export namespace Prisma {
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     lessonProgress<T extends User$lessonProgressArgs<ExtArgs> = {}>(args?: Subset<T, User$lessonProgressArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LessonProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    behaviorEvents<T extends User$behaviorEventsArgs<ExtArgs> = {}>(args?: Subset<T, User$behaviorEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sendLogs<T extends User$sendLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$sendLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2327,6 +2717,54 @@ export namespace Prisma {
   }
 
   /**
+   * User.behaviorEvents
+   */
+  export type User$behaviorEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    where?: BehaviorEventWhereInput
+    orderBy?: BehaviorEventOrderByWithRelationInput | BehaviorEventOrderByWithRelationInput[]
+    cursor?: BehaviorEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BehaviorEventScalarFieldEnum | BehaviorEventScalarFieldEnum[]
+  }
+
+  /**
+   * User.sendLogs
+   */
+  export type User$sendLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    where?: SendLogWhereInput
+    orderBy?: SendLogOrderByWithRelationInput | SendLogOrderByWithRelationInput[]
+    cursor?: SendLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SendLogScalarFieldEnum | SendLogScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2342,6 +2780,1078 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BehaviorEvent
+   */
+
+  export type AggregateBehaviorEvent = {
+    _count: BehaviorEventCountAggregateOutputType | null
+    _min: BehaviorEventMinAggregateOutputType | null
+    _max: BehaviorEventMaxAggregateOutputType | null
+  }
+
+  export type BehaviorEventMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    event: string | null
+    lessonId: string | null
+    createdAt: Date | null
+  }
+
+  export type BehaviorEventMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    event: string | null
+    lessonId: string | null
+    createdAt: Date | null
+  }
+
+  export type BehaviorEventCountAggregateOutputType = {
+    id: number
+    userId: number
+    event: number
+    lessonId: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type BehaviorEventMinAggregateInputType = {
+    id?: true
+    userId?: true
+    event?: true
+    lessonId?: true
+    createdAt?: true
+  }
+
+  export type BehaviorEventMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    event?: true
+    lessonId?: true
+    createdAt?: true
+  }
+
+  export type BehaviorEventCountAggregateInputType = {
+    id?: true
+    userId?: true
+    event?: true
+    lessonId?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type BehaviorEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BehaviorEvent to aggregate.
+     */
+    where?: BehaviorEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BehaviorEvents to fetch.
+     */
+    orderBy?: BehaviorEventOrderByWithRelationInput | BehaviorEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BehaviorEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BehaviorEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BehaviorEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BehaviorEvents
+    **/
+    _count?: true | BehaviorEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BehaviorEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BehaviorEventMaxAggregateInputType
+  }
+
+  export type GetBehaviorEventAggregateType<T extends BehaviorEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateBehaviorEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBehaviorEvent[P]>
+      : GetScalarType<T[P], AggregateBehaviorEvent[P]>
+  }
+
+
+
+
+  export type BehaviorEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BehaviorEventWhereInput
+    orderBy?: BehaviorEventOrderByWithAggregationInput | BehaviorEventOrderByWithAggregationInput[]
+    by: BehaviorEventScalarFieldEnum[] | BehaviorEventScalarFieldEnum
+    having?: BehaviorEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BehaviorEventCountAggregateInputType | true
+    _min?: BehaviorEventMinAggregateInputType
+    _max?: BehaviorEventMaxAggregateInputType
+  }
+
+  export type BehaviorEventGroupByOutputType = {
+    id: string
+    userId: string
+    event: string
+    lessonId: string | null
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: BehaviorEventCountAggregateOutputType | null
+    _min: BehaviorEventMinAggregateOutputType | null
+    _max: BehaviorEventMaxAggregateOutputType | null
+  }
+
+  type GetBehaviorEventGroupByPayload<T extends BehaviorEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BehaviorEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BehaviorEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BehaviorEventGroupByOutputType[P]>
+            : GetScalarType<T[P], BehaviorEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BehaviorEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    event?: boolean
+    lessonId?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["behaviorEvent"]>
+
+  export type BehaviorEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    event?: boolean
+    lessonId?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["behaviorEvent"]>
+
+  export type BehaviorEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    event?: boolean
+    lessonId?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["behaviorEvent"]>
+
+  export type BehaviorEventSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    event?: boolean
+    lessonId?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type BehaviorEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "event" | "lessonId" | "metadata" | "createdAt", ExtArgs["result"]["behaviorEvent"]>
+  export type BehaviorEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type BehaviorEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type BehaviorEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $BehaviorEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BehaviorEvent"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      event: string
+      lessonId: string | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["behaviorEvent"]>
+    composites: {}
+  }
+
+  type BehaviorEventGetPayload<S extends boolean | null | undefined | BehaviorEventDefaultArgs> = $Result.GetResult<Prisma.$BehaviorEventPayload, S>
+
+  type BehaviorEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BehaviorEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BehaviorEventCountAggregateInputType | true
+    }
+
+  export interface BehaviorEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BehaviorEvent'], meta: { name: 'BehaviorEvent' } }
+    /**
+     * Find zero or one BehaviorEvent that matches the filter.
+     * @param {BehaviorEventFindUniqueArgs} args - Arguments to find a BehaviorEvent
+     * @example
+     * // Get one BehaviorEvent
+     * const behaviorEvent = await prisma.behaviorEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BehaviorEventFindUniqueArgs>(args: SelectSubset<T, BehaviorEventFindUniqueArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BehaviorEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BehaviorEventFindUniqueOrThrowArgs} args - Arguments to find a BehaviorEvent
+     * @example
+     * // Get one BehaviorEvent
+     * const behaviorEvent = await prisma.behaviorEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BehaviorEventFindUniqueOrThrowArgs>(args: SelectSubset<T, BehaviorEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BehaviorEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BehaviorEventFindFirstArgs} args - Arguments to find a BehaviorEvent
+     * @example
+     * // Get one BehaviorEvent
+     * const behaviorEvent = await prisma.behaviorEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BehaviorEventFindFirstArgs>(args?: SelectSubset<T, BehaviorEventFindFirstArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BehaviorEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BehaviorEventFindFirstOrThrowArgs} args - Arguments to find a BehaviorEvent
+     * @example
+     * // Get one BehaviorEvent
+     * const behaviorEvent = await prisma.behaviorEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BehaviorEventFindFirstOrThrowArgs>(args?: SelectSubset<T, BehaviorEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BehaviorEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BehaviorEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BehaviorEvents
+     * const behaviorEvents = await prisma.behaviorEvent.findMany()
+     * 
+     * // Get first 10 BehaviorEvents
+     * const behaviorEvents = await prisma.behaviorEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const behaviorEventWithIdOnly = await prisma.behaviorEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BehaviorEventFindManyArgs>(args?: SelectSubset<T, BehaviorEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BehaviorEvent.
+     * @param {BehaviorEventCreateArgs} args - Arguments to create a BehaviorEvent.
+     * @example
+     * // Create one BehaviorEvent
+     * const BehaviorEvent = await prisma.behaviorEvent.create({
+     *   data: {
+     *     // ... data to create a BehaviorEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends BehaviorEventCreateArgs>(args: SelectSubset<T, BehaviorEventCreateArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BehaviorEvents.
+     * @param {BehaviorEventCreateManyArgs} args - Arguments to create many BehaviorEvents.
+     * @example
+     * // Create many BehaviorEvents
+     * const behaviorEvent = await prisma.behaviorEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BehaviorEventCreateManyArgs>(args?: SelectSubset<T, BehaviorEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BehaviorEvents and returns the data saved in the database.
+     * @param {BehaviorEventCreateManyAndReturnArgs} args - Arguments to create many BehaviorEvents.
+     * @example
+     * // Create many BehaviorEvents
+     * const behaviorEvent = await prisma.behaviorEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BehaviorEvents and only return the `id`
+     * const behaviorEventWithIdOnly = await prisma.behaviorEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BehaviorEventCreateManyAndReturnArgs>(args?: SelectSubset<T, BehaviorEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BehaviorEvent.
+     * @param {BehaviorEventDeleteArgs} args - Arguments to delete one BehaviorEvent.
+     * @example
+     * // Delete one BehaviorEvent
+     * const BehaviorEvent = await prisma.behaviorEvent.delete({
+     *   where: {
+     *     // ... filter to delete one BehaviorEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BehaviorEventDeleteArgs>(args: SelectSubset<T, BehaviorEventDeleteArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BehaviorEvent.
+     * @param {BehaviorEventUpdateArgs} args - Arguments to update one BehaviorEvent.
+     * @example
+     * // Update one BehaviorEvent
+     * const behaviorEvent = await prisma.behaviorEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BehaviorEventUpdateArgs>(args: SelectSubset<T, BehaviorEventUpdateArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BehaviorEvents.
+     * @param {BehaviorEventDeleteManyArgs} args - Arguments to filter BehaviorEvents to delete.
+     * @example
+     * // Delete a few BehaviorEvents
+     * const { count } = await prisma.behaviorEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BehaviorEventDeleteManyArgs>(args?: SelectSubset<T, BehaviorEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BehaviorEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BehaviorEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BehaviorEvents
+     * const behaviorEvent = await prisma.behaviorEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BehaviorEventUpdateManyArgs>(args: SelectSubset<T, BehaviorEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BehaviorEvents and returns the data updated in the database.
+     * @param {BehaviorEventUpdateManyAndReturnArgs} args - Arguments to update many BehaviorEvents.
+     * @example
+     * // Update many BehaviorEvents
+     * const behaviorEvent = await prisma.behaviorEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BehaviorEvents and only return the `id`
+     * const behaviorEventWithIdOnly = await prisma.behaviorEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BehaviorEventUpdateManyAndReturnArgs>(args: SelectSubset<T, BehaviorEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BehaviorEvent.
+     * @param {BehaviorEventUpsertArgs} args - Arguments to update or create a BehaviorEvent.
+     * @example
+     * // Update or create a BehaviorEvent
+     * const behaviorEvent = await prisma.behaviorEvent.upsert({
+     *   create: {
+     *     // ... data to create a BehaviorEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BehaviorEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BehaviorEventUpsertArgs>(args: SelectSubset<T, BehaviorEventUpsertArgs<ExtArgs>>): Prisma__BehaviorEventClient<$Result.GetResult<Prisma.$BehaviorEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BehaviorEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BehaviorEventCountArgs} args - Arguments to filter BehaviorEvents to count.
+     * @example
+     * // Count the number of BehaviorEvents
+     * const count = await prisma.behaviorEvent.count({
+     *   where: {
+     *     // ... the filter for the BehaviorEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends BehaviorEventCountArgs>(
+      args?: Subset<T, BehaviorEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BehaviorEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BehaviorEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BehaviorEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BehaviorEventAggregateArgs>(args: Subset<T, BehaviorEventAggregateArgs>): Prisma.PrismaPromise<GetBehaviorEventAggregateType<T>>
+
+    /**
+     * Group by BehaviorEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BehaviorEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BehaviorEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BehaviorEventGroupByArgs['orderBy'] }
+        : { orderBy?: BehaviorEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BehaviorEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBehaviorEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BehaviorEvent model
+   */
+  readonly fields: BehaviorEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BehaviorEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BehaviorEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BehaviorEvent model
+   */
+  interface BehaviorEventFieldRefs {
+    readonly id: FieldRef<"BehaviorEvent", 'String'>
+    readonly userId: FieldRef<"BehaviorEvent", 'String'>
+    readonly event: FieldRef<"BehaviorEvent", 'String'>
+    readonly lessonId: FieldRef<"BehaviorEvent", 'String'>
+    readonly metadata: FieldRef<"BehaviorEvent", 'Json'>
+    readonly createdAt: FieldRef<"BehaviorEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BehaviorEvent findUnique
+   */
+  export type BehaviorEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * Filter, which BehaviorEvent to fetch.
+     */
+    where: BehaviorEventWhereUniqueInput
+  }
+
+  /**
+   * BehaviorEvent findUniqueOrThrow
+   */
+  export type BehaviorEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * Filter, which BehaviorEvent to fetch.
+     */
+    where: BehaviorEventWhereUniqueInput
+  }
+
+  /**
+   * BehaviorEvent findFirst
+   */
+  export type BehaviorEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * Filter, which BehaviorEvent to fetch.
+     */
+    where?: BehaviorEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BehaviorEvents to fetch.
+     */
+    orderBy?: BehaviorEventOrderByWithRelationInput | BehaviorEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BehaviorEvents.
+     */
+    cursor?: BehaviorEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BehaviorEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BehaviorEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BehaviorEvents.
+     */
+    distinct?: BehaviorEventScalarFieldEnum | BehaviorEventScalarFieldEnum[]
+  }
+
+  /**
+   * BehaviorEvent findFirstOrThrow
+   */
+  export type BehaviorEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * Filter, which BehaviorEvent to fetch.
+     */
+    where?: BehaviorEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BehaviorEvents to fetch.
+     */
+    orderBy?: BehaviorEventOrderByWithRelationInput | BehaviorEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BehaviorEvents.
+     */
+    cursor?: BehaviorEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BehaviorEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BehaviorEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BehaviorEvents.
+     */
+    distinct?: BehaviorEventScalarFieldEnum | BehaviorEventScalarFieldEnum[]
+  }
+
+  /**
+   * BehaviorEvent findMany
+   */
+  export type BehaviorEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * Filter, which BehaviorEvents to fetch.
+     */
+    where?: BehaviorEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BehaviorEvents to fetch.
+     */
+    orderBy?: BehaviorEventOrderByWithRelationInput | BehaviorEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BehaviorEvents.
+     */
+    cursor?: BehaviorEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BehaviorEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BehaviorEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BehaviorEvents.
+     */
+    distinct?: BehaviorEventScalarFieldEnum | BehaviorEventScalarFieldEnum[]
+  }
+
+  /**
+   * BehaviorEvent create
+   */
+  export type BehaviorEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BehaviorEvent.
+     */
+    data: XOR<BehaviorEventCreateInput, BehaviorEventUncheckedCreateInput>
+  }
+
+  /**
+   * BehaviorEvent createMany
+   */
+  export type BehaviorEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BehaviorEvents.
+     */
+    data: BehaviorEventCreateManyInput | BehaviorEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BehaviorEvent createManyAndReturn
+   */
+  export type BehaviorEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many BehaviorEvents.
+     */
+    data: BehaviorEventCreateManyInput | BehaviorEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BehaviorEvent update
+   */
+  export type BehaviorEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BehaviorEvent.
+     */
+    data: XOR<BehaviorEventUpdateInput, BehaviorEventUncheckedUpdateInput>
+    /**
+     * Choose, which BehaviorEvent to update.
+     */
+    where: BehaviorEventWhereUniqueInput
+  }
+
+  /**
+   * BehaviorEvent updateMany
+   */
+  export type BehaviorEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BehaviorEvents.
+     */
+    data: XOR<BehaviorEventUpdateManyMutationInput, BehaviorEventUncheckedUpdateManyInput>
+    /**
+     * Filter which BehaviorEvents to update
+     */
+    where?: BehaviorEventWhereInput
+    /**
+     * Limit how many BehaviorEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BehaviorEvent updateManyAndReturn
+   */
+  export type BehaviorEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * The data used to update BehaviorEvents.
+     */
+    data: XOR<BehaviorEventUpdateManyMutationInput, BehaviorEventUncheckedUpdateManyInput>
+    /**
+     * Filter which BehaviorEvents to update
+     */
+    where?: BehaviorEventWhereInput
+    /**
+     * Limit how many BehaviorEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BehaviorEvent upsert
+   */
+  export type BehaviorEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BehaviorEvent to update in case it exists.
+     */
+    where: BehaviorEventWhereUniqueInput
+    /**
+     * In case the BehaviorEvent found by the `where` argument doesn't exist, create a new BehaviorEvent with this data.
+     */
+    create: XOR<BehaviorEventCreateInput, BehaviorEventUncheckedCreateInput>
+    /**
+     * In case the BehaviorEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BehaviorEventUpdateInput, BehaviorEventUncheckedUpdateInput>
+  }
+
+  /**
+   * BehaviorEvent delete
+   */
+  export type BehaviorEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
+    /**
+     * Filter which BehaviorEvent to delete.
+     */
+    where: BehaviorEventWhereUniqueInput
+  }
+
+  /**
+   * BehaviorEvent deleteMany
+   */
+  export type BehaviorEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BehaviorEvents to delete
+     */
+    where?: BehaviorEventWhereInput
+    /**
+     * Limit how many BehaviorEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BehaviorEvent without action
+   */
+  export type BehaviorEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BehaviorEvent
+     */
+    select?: BehaviorEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BehaviorEvent
+     */
+    omit?: BehaviorEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BehaviorEventInclude<ExtArgs> | null
   }
 
 
@@ -5730,6 +7240,3129 @@ export namespace Prisma {
 
 
   /**
+   * Model EmailTemplate
+   */
+
+  export type AggregateEmailTemplate = {
+    _count: EmailTemplateCountAggregateOutputType | null
+    _avg: EmailTemplateAvgAggregateOutputType | null
+    _sum: EmailTemplateSumAggregateOutputType | null
+    _min: EmailTemplateMinAggregateOutputType | null
+    _max: EmailTemplateMaxAggregateOutputType | null
+  }
+
+  export type EmailTemplateAvgAggregateOutputType = {
+    delayDays: number | null
+  }
+
+  export type EmailTemplateSumAggregateOutputType = {
+    delayDays: number | null
+  }
+
+  export type EmailTemplateMinAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    name: string | null
+    channel: string | null
+    triggerEvent: string | null
+    subject: string | null
+    html: string | null
+    delayDays: number | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type EmailTemplateMaxAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    name: string | null
+    channel: string | null
+    triggerEvent: string | null
+    subject: string | null
+    html: string | null
+    delayDays: number | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type EmailTemplateCountAggregateOutputType = {
+    id: number
+    slug: number
+    name: number
+    channel: number
+    triggerEvent: number
+    subject: number
+    html: number
+    delayDays: number
+    active: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type EmailTemplateAvgAggregateInputType = {
+    delayDays?: true
+  }
+
+  export type EmailTemplateSumAggregateInputType = {
+    delayDays?: true
+  }
+
+  export type EmailTemplateMinAggregateInputType = {
+    id?: true
+    slug?: true
+    name?: true
+    channel?: true
+    triggerEvent?: true
+    subject?: true
+    html?: true
+    delayDays?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type EmailTemplateMaxAggregateInputType = {
+    id?: true
+    slug?: true
+    name?: true
+    channel?: true
+    triggerEvent?: true
+    subject?: true
+    html?: true
+    delayDays?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type EmailTemplateCountAggregateInputType = {
+    id?: true
+    slug?: true
+    name?: true
+    channel?: true
+    triggerEvent?: true
+    subject?: true
+    html?: true
+    delayDays?: true
+    active?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type EmailTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailTemplate to aggregate.
+     */
+    where?: EmailTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailTemplates to fetch.
+     */
+    orderBy?: EmailTemplateOrderByWithRelationInput | EmailTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmailTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmailTemplates
+    **/
+    _count?: true | EmailTemplateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EmailTemplateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EmailTemplateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmailTemplateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmailTemplateMaxAggregateInputType
+  }
+
+  export type GetEmailTemplateAggregateType<T extends EmailTemplateAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmailTemplate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmailTemplate[P]>
+      : GetScalarType<T[P], AggregateEmailTemplate[P]>
+  }
+
+
+
+
+  export type EmailTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailTemplateWhereInput
+    orderBy?: EmailTemplateOrderByWithAggregationInput | EmailTemplateOrderByWithAggregationInput[]
+    by: EmailTemplateScalarFieldEnum[] | EmailTemplateScalarFieldEnum
+    having?: EmailTemplateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmailTemplateCountAggregateInputType | true
+    _avg?: EmailTemplateAvgAggregateInputType
+    _sum?: EmailTemplateSumAggregateInputType
+    _min?: EmailTemplateMinAggregateInputType
+    _max?: EmailTemplateMaxAggregateInputType
+  }
+
+  export type EmailTemplateGroupByOutputType = {
+    id: string
+    slug: string
+    name: string
+    channel: string
+    triggerEvent: string
+    subject: string
+    html: string
+    delayDays: number
+    active: boolean
+    createdAt: Date
+    _count: EmailTemplateCountAggregateOutputType | null
+    _avg: EmailTemplateAvgAggregateOutputType | null
+    _sum: EmailTemplateSumAggregateOutputType | null
+    _min: EmailTemplateMinAggregateOutputType | null
+    _max: EmailTemplateMaxAggregateOutputType | null
+  }
+
+  type GetEmailTemplateGroupByPayload<T extends EmailTemplateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmailTemplateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmailTemplateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmailTemplateGroupByOutputType[P]>
+            : GetScalarType<T[P], EmailTemplateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmailTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    channel?: boolean
+    triggerEvent?: boolean
+    subject?: boolean
+    html?: boolean
+    delayDays?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["emailTemplate"]>
+
+  export type EmailTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    channel?: boolean
+    triggerEvent?: boolean
+    subject?: boolean
+    html?: boolean
+    delayDays?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["emailTemplate"]>
+
+  export type EmailTemplateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    channel?: boolean
+    triggerEvent?: boolean
+    subject?: boolean
+    html?: boolean
+    delayDays?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["emailTemplate"]>
+
+  export type EmailTemplateSelectScalar = {
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    channel?: boolean
+    triggerEvent?: boolean
+    subject?: boolean
+    html?: boolean
+    delayDays?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }
+
+  export type EmailTemplateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "channel" | "triggerEvent" | "subject" | "html" | "delayDays" | "active" | "createdAt", ExtArgs["result"]["emailTemplate"]>
+
+  export type $EmailTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmailTemplate"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      slug: string
+      name: string
+      channel: string
+      triggerEvent: string
+      subject: string
+      html: string
+      delayDays: number
+      active: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["emailTemplate"]>
+    composites: {}
+  }
+
+  type EmailTemplateGetPayload<S extends boolean | null | undefined | EmailTemplateDefaultArgs> = $Result.GetResult<Prisma.$EmailTemplatePayload, S>
+
+  type EmailTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmailTemplateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmailTemplateCountAggregateInputType | true
+    }
+
+  export interface EmailTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmailTemplate'], meta: { name: 'EmailTemplate' } }
+    /**
+     * Find zero or one EmailTemplate that matches the filter.
+     * @param {EmailTemplateFindUniqueArgs} args - Arguments to find a EmailTemplate
+     * @example
+     * // Get one EmailTemplate
+     * const emailTemplate = await prisma.emailTemplate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmailTemplateFindUniqueArgs>(args: SelectSubset<T, EmailTemplateFindUniqueArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmailTemplate that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmailTemplateFindUniqueOrThrowArgs} args - Arguments to find a EmailTemplate
+     * @example
+     * // Get one EmailTemplate
+     * const emailTemplate = await prisma.emailTemplate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmailTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, EmailTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailTemplate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailTemplateFindFirstArgs} args - Arguments to find a EmailTemplate
+     * @example
+     * // Get one EmailTemplate
+     * const emailTemplate = await prisma.emailTemplate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmailTemplateFindFirstArgs>(args?: SelectSubset<T, EmailTemplateFindFirstArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailTemplate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailTemplateFindFirstOrThrowArgs} args - Arguments to find a EmailTemplate
+     * @example
+     * // Get one EmailTemplate
+     * const emailTemplate = await prisma.emailTemplate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmailTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, EmailTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmailTemplates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmailTemplates
+     * const emailTemplates = await prisma.emailTemplate.findMany()
+     * 
+     * // Get first 10 EmailTemplates
+     * const emailTemplates = await prisma.emailTemplate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const emailTemplateWithIdOnly = await prisma.emailTemplate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmailTemplateFindManyArgs>(args?: SelectSubset<T, EmailTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmailTemplate.
+     * @param {EmailTemplateCreateArgs} args - Arguments to create a EmailTemplate.
+     * @example
+     * // Create one EmailTemplate
+     * const EmailTemplate = await prisma.emailTemplate.create({
+     *   data: {
+     *     // ... data to create a EmailTemplate
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmailTemplateCreateArgs>(args: SelectSubset<T, EmailTemplateCreateArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmailTemplates.
+     * @param {EmailTemplateCreateManyArgs} args - Arguments to create many EmailTemplates.
+     * @example
+     * // Create many EmailTemplates
+     * const emailTemplate = await prisma.emailTemplate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmailTemplateCreateManyArgs>(args?: SelectSubset<T, EmailTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EmailTemplates and returns the data saved in the database.
+     * @param {EmailTemplateCreateManyAndReturnArgs} args - Arguments to create many EmailTemplates.
+     * @example
+     * // Create many EmailTemplates
+     * const emailTemplate = await prisma.emailTemplate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EmailTemplates and only return the `id`
+     * const emailTemplateWithIdOnly = await prisma.emailTemplate.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmailTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EmailTemplate.
+     * @param {EmailTemplateDeleteArgs} args - Arguments to delete one EmailTemplate.
+     * @example
+     * // Delete one EmailTemplate
+     * const EmailTemplate = await prisma.emailTemplate.delete({
+     *   where: {
+     *     // ... filter to delete one EmailTemplate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmailTemplateDeleteArgs>(args: SelectSubset<T, EmailTemplateDeleteArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmailTemplate.
+     * @param {EmailTemplateUpdateArgs} args - Arguments to update one EmailTemplate.
+     * @example
+     * // Update one EmailTemplate
+     * const emailTemplate = await prisma.emailTemplate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmailTemplateUpdateArgs>(args: SelectSubset<T, EmailTemplateUpdateArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmailTemplates.
+     * @param {EmailTemplateDeleteManyArgs} args - Arguments to filter EmailTemplates to delete.
+     * @example
+     * // Delete a few EmailTemplates
+     * const { count } = await prisma.emailTemplate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmailTemplateDeleteManyArgs>(args?: SelectSubset<T, EmailTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmailTemplates
+     * const emailTemplate = await prisma.emailTemplate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmailTemplateUpdateManyArgs>(args: SelectSubset<T, EmailTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailTemplates and returns the data updated in the database.
+     * @param {EmailTemplateUpdateManyAndReturnArgs} args - Arguments to update many EmailTemplates.
+     * @example
+     * // Update many EmailTemplates
+     * const emailTemplate = await prisma.emailTemplate.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EmailTemplates and only return the `id`
+     * const emailTemplateWithIdOnly = await prisma.emailTemplate.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmailTemplateUpdateManyAndReturnArgs>(args: SelectSubset<T, EmailTemplateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EmailTemplate.
+     * @param {EmailTemplateUpsertArgs} args - Arguments to update or create a EmailTemplate.
+     * @example
+     * // Update or create a EmailTemplate
+     * const emailTemplate = await prisma.emailTemplate.upsert({
+     *   create: {
+     *     // ... data to create a EmailTemplate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmailTemplate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmailTemplateUpsertArgs>(args: SelectSubset<T, EmailTemplateUpsertArgs<ExtArgs>>): Prisma__EmailTemplateClient<$Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmailTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailTemplateCountArgs} args - Arguments to filter EmailTemplates to count.
+     * @example
+     * // Count the number of EmailTemplates
+     * const count = await prisma.emailTemplate.count({
+     *   where: {
+     *     // ... the filter for the EmailTemplates we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmailTemplateCountArgs>(
+      args?: Subset<T, EmailTemplateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmailTemplateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmailTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmailTemplateAggregateArgs>(args: Subset<T, EmailTemplateAggregateArgs>): Prisma.PrismaPromise<GetEmailTemplateAggregateType<T>>
+
+    /**
+     * Group by EmailTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailTemplateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmailTemplateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmailTemplateGroupByArgs['orderBy'] }
+        : { orderBy?: EmailTemplateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmailTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmailTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmailTemplate model
+   */
+  readonly fields: EmailTemplateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmailTemplate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmailTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmailTemplate model
+   */
+  interface EmailTemplateFieldRefs {
+    readonly id: FieldRef<"EmailTemplate", 'String'>
+    readonly slug: FieldRef<"EmailTemplate", 'String'>
+    readonly name: FieldRef<"EmailTemplate", 'String'>
+    readonly channel: FieldRef<"EmailTemplate", 'String'>
+    readonly triggerEvent: FieldRef<"EmailTemplate", 'String'>
+    readonly subject: FieldRef<"EmailTemplate", 'String'>
+    readonly html: FieldRef<"EmailTemplate", 'String'>
+    readonly delayDays: FieldRef<"EmailTemplate", 'Int'>
+    readonly active: FieldRef<"EmailTemplate", 'Boolean'>
+    readonly createdAt: FieldRef<"EmailTemplate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmailTemplate findUnique
+   */
+  export type EmailTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailTemplate to fetch.
+     */
+    where: EmailTemplateWhereUniqueInput
+  }
+
+  /**
+   * EmailTemplate findUniqueOrThrow
+   */
+  export type EmailTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailTemplate to fetch.
+     */
+    where: EmailTemplateWhereUniqueInput
+  }
+
+  /**
+   * EmailTemplate findFirst
+   */
+  export type EmailTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailTemplate to fetch.
+     */
+    where?: EmailTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailTemplates to fetch.
+     */
+    orderBy?: EmailTemplateOrderByWithRelationInput | EmailTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailTemplates.
+     */
+    cursor?: EmailTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailTemplates.
+     */
+    distinct?: EmailTemplateScalarFieldEnum | EmailTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * EmailTemplate findFirstOrThrow
+   */
+  export type EmailTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailTemplate to fetch.
+     */
+    where?: EmailTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailTemplates to fetch.
+     */
+    orderBy?: EmailTemplateOrderByWithRelationInput | EmailTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailTemplates.
+     */
+    cursor?: EmailTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailTemplates.
+     */
+    distinct?: EmailTemplateScalarFieldEnum | EmailTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * EmailTemplate findMany
+   */
+  export type EmailTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailTemplates to fetch.
+     */
+    where?: EmailTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailTemplates to fetch.
+     */
+    orderBy?: EmailTemplateOrderByWithRelationInput | EmailTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmailTemplates.
+     */
+    cursor?: EmailTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailTemplates.
+     */
+    distinct?: EmailTemplateScalarFieldEnum | EmailTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * EmailTemplate create
+   */
+  export type EmailTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * The data needed to create a EmailTemplate.
+     */
+    data: XOR<EmailTemplateCreateInput, EmailTemplateUncheckedCreateInput>
+  }
+
+  /**
+   * EmailTemplate createMany
+   */
+  export type EmailTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmailTemplates.
+     */
+    data: EmailTemplateCreateManyInput | EmailTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmailTemplate createManyAndReturn
+   */
+  export type EmailTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * The data used to create many EmailTemplates.
+     */
+    data: EmailTemplateCreateManyInput | EmailTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmailTemplate update
+   */
+  export type EmailTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * The data needed to update a EmailTemplate.
+     */
+    data: XOR<EmailTemplateUpdateInput, EmailTemplateUncheckedUpdateInput>
+    /**
+     * Choose, which EmailTemplate to update.
+     */
+    where: EmailTemplateWhereUniqueInput
+  }
+
+  /**
+   * EmailTemplate updateMany
+   */
+  export type EmailTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmailTemplates.
+     */
+    data: XOR<EmailTemplateUpdateManyMutationInput, EmailTemplateUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailTemplates to update
+     */
+    where?: EmailTemplateWhereInput
+    /**
+     * Limit how many EmailTemplates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailTemplate updateManyAndReturn
+   */
+  export type EmailTemplateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * The data used to update EmailTemplates.
+     */
+    data: XOR<EmailTemplateUpdateManyMutationInput, EmailTemplateUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailTemplates to update
+     */
+    where?: EmailTemplateWhereInput
+    /**
+     * Limit how many EmailTemplates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailTemplate upsert
+   */
+  export type EmailTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * The filter to search for the EmailTemplate to update in case it exists.
+     */
+    where: EmailTemplateWhereUniqueInput
+    /**
+     * In case the EmailTemplate found by the `where` argument doesn't exist, create a new EmailTemplate with this data.
+     */
+    create: XOR<EmailTemplateCreateInput, EmailTemplateUncheckedCreateInput>
+    /**
+     * In case the EmailTemplate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmailTemplateUpdateInput, EmailTemplateUncheckedUpdateInput>
+  }
+
+  /**
+   * EmailTemplate delete
+   */
+  export type EmailTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+    /**
+     * Filter which EmailTemplate to delete.
+     */
+    where: EmailTemplateWhereUniqueInput
+  }
+
+  /**
+   * EmailTemplate deleteMany
+   */
+  export type EmailTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailTemplates to delete
+     */
+    where?: EmailTemplateWhereInput
+    /**
+     * Limit how many EmailTemplates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailTemplate without action
+   */
+  export type EmailTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailTemplate
+     */
+    select?: EmailTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailTemplate
+     */
+    omit?: EmailTemplateOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Setting
+   */
+
+  export type AggregateSetting = {
+    _count: SettingCountAggregateOutputType | null
+    _min: SettingMinAggregateOutputType | null
+    _max: SettingMaxAggregateOutputType | null
+  }
+
+  export type SettingMinAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
+  }
+
+  export type SettingMaxAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
+  }
+
+  export type SettingCountAggregateOutputType = {
+    key: number
+    value: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SettingMinAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type SettingMaxAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type SettingCountAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SettingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Setting to aggregate.
+     */
+    where?: SettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Settings to fetch.
+     */
+    orderBy?: SettingOrderByWithRelationInput | SettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Settings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Settings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Settings
+    **/
+    _count?: true | SettingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SettingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SettingMaxAggregateInputType
+  }
+
+  export type GetSettingAggregateType<T extends SettingAggregateArgs> = {
+        [P in keyof T & keyof AggregateSetting]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSetting[P]>
+      : GetScalarType<T[P], AggregateSetting[P]>
+  }
+
+
+
+
+  export type SettingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SettingWhereInput
+    orderBy?: SettingOrderByWithAggregationInput | SettingOrderByWithAggregationInput[]
+    by: SettingScalarFieldEnum[] | SettingScalarFieldEnum
+    having?: SettingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SettingCountAggregateInputType | true
+    _min?: SettingMinAggregateInputType
+    _max?: SettingMaxAggregateInputType
+  }
+
+  export type SettingGroupByOutputType = {
+    key: string
+    value: string
+    updatedAt: Date
+    _count: SettingCountAggregateOutputType | null
+    _min: SettingMinAggregateOutputType | null
+    _max: SettingMaxAggregateOutputType | null
+  }
+
+  type GetSettingGroupByPayload<T extends SettingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SettingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SettingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SettingGroupByOutputType[P]>
+            : GetScalarType<T[P], SettingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["setting"]>
+
+  export type SettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["setting"]>
+
+  export type SettingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["setting"]>
+
+  export type SettingSelectScalar = {
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "value" | "updatedAt", ExtArgs["result"]["setting"]>
+
+  export type $SettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Setting"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      value: string
+      updatedAt: Date
+    }, ExtArgs["result"]["setting"]>
+    composites: {}
+  }
+
+  type SettingGetPayload<S extends boolean | null | undefined | SettingDefaultArgs> = $Result.GetResult<Prisma.$SettingPayload, S>
+
+  type SettingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SettingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SettingCountAggregateInputType | true
+    }
+
+  export interface SettingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Setting'], meta: { name: 'Setting' } }
+    /**
+     * Find zero or one Setting that matches the filter.
+     * @param {SettingFindUniqueArgs} args - Arguments to find a Setting
+     * @example
+     * // Get one Setting
+     * const setting = await prisma.setting.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SettingFindUniqueArgs>(args: SelectSubset<T, SettingFindUniqueArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Setting that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SettingFindUniqueOrThrowArgs} args - Arguments to find a Setting
+     * @example
+     * // Get one Setting
+     * const setting = await prisma.setting.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SettingFindUniqueOrThrowArgs>(args: SelectSubset<T, SettingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Setting that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SettingFindFirstArgs} args - Arguments to find a Setting
+     * @example
+     * // Get one Setting
+     * const setting = await prisma.setting.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SettingFindFirstArgs>(args?: SelectSubset<T, SettingFindFirstArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Setting that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SettingFindFirstOrThrowArgs} args - Arguments to find a Setting
+     * @example
+     * // Get one Setting
+     * const setting = await prisma.setting.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SettingFindFirstOrThrowArgs>(args?: SelectSubset<T, SettingFindFirstOrThrowArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Settings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SettingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Settings
+     * const settings = await prisma.setting.findMany()
+     * 
+     * // Get first 10 Settings
+     * const settings = await prisma.setting.findMany({ take: 10 })
+     * 
+     * // Only select the `key`
+     * const settingWithKeyOnly = await prisma.setting.findMany({ select: { key: true } })
+     * 
+     */
+    findMany<T extends SettingFindManyArgs>(args?: SelectSubset<T, SettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Setting.
+     * @param {SettingCreateArgs} args - Arguments to create a Setting.
+     * @example
+     * // Create one Setting
+     * const Setting = await prisma.setting.create({
+     *   data: {
+     *     // ... data to create a Setting
+     *   }
+     * })
+     * 
+     */
+    create<T extends SettingCreateArgs>(args: SelectSubset<T, SettingCreateArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Settings.
+     * @param {SettingCreateManyArgs} args - Arguments to create many Settings.
+     * @example
+     * // Create many Settings
+     * const setting = await prisma.setting.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SettingCreateManyArgs>(args?: SelectSubset<T, SettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Settings and returns the data saved in the database.
+     * @param {SettingCreateManyAndReturnArgs} args - Arguments to create many Settings.
+     * @example
+     * // Create many Settings
+     * const setting = await prisma.setting.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Settings and only return the `key`
+     * const settingWithKeyOnly = await prisma.setting.createManyAndReturn({
+     *   select: { key: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SettingCreateManyAndReturnArgs>(args?: SelectSubset<T, SettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Setting.
+     * @param {SettingDeleteArgs} args - Arguments to delete one Setting.
+     * @example
+     * // Delete one Setting
+     * const Setting = await prisma.setting.delete({
+     *   where: {
+     *     // ... filter to delete one Setting
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SettingDeleteArgs>(args: SelectSubset<T, SettingDeleteArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Setting.
+     * @param {SettingUpdateArgs} args - Arguments to update one Setting.
+     * @example
+     * // Update one Setting
+     * const setting = await prisma.setting.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SettingUpdateArgs>(args: SelectSubset<T, SettingUpdateArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Settings.
+     * @param {SettingDeleteManyArgs} args - Arguments to filter Settings to delete.
+     * @example
+     * // Delete a few Settings
+     * const { count } = await prisma.setting.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SettingDeleteManyArgs>(args?: SelectSubset<T, SettingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Settings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SettingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Settings
+     * const setting = await prisma.setting.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SettingUpdateManyArgs>(args: SelectSubset<T, SettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Settings and returns the data updated in the database.
+     * @param {SettingUpdateManyAndReturnArgs} args - Arguments to update many Settings.
+     * @example
+     * // Update many Settings
+     * const setting = await prisma.setting.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Settings and only return the `key`
+     * const settingWithKeyOnly = await prisma.setting.updateManyAndReturn({
+     *   select: { key: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SettingUpdateManyAndReturnArgs>(args: SelectSubset<T, SettingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Setting.
+     * @param {SettingUpsertArgs} args - Arguments to update or create a Setting.
+     * @example
+     * // Update or create a Setting
+     * const setting = await prisma.setting.upsert({
+     *   create: {
+     *     // ... data to create a Setting
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Setting we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SettingUpsertArgs>(args: SelectSubset<T, SettingUpsertArgs<ExtArgs>>): Prisma__SettingClient<$Result.GetResult<Prisma.$SettingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Settings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SettingCountArgs} args - Arguments to filter Settings to count.
+     * @example
+     * // Count the number of Settings
+     * const count = await prisma.setting.count({
+     *   where: {
+     *     // ... the filter for the Settings we want to count
+     *   }
+     * })
+    **/
+    count<T extends SettingCountArgs>(
+      args?: Subset<T, SettingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SettingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Setting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SettingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SettingAggregateArgs>(args: Subset<T, SettingAggregateArgs>): Prisma.PrismaPromise<GetSettingAggregateType<T>>
+
+    /**
+     * Group by Setting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SettingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SettingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SettingGroupByArgs['orderBy'] }
+        : { orderBy?: SettingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SettingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSettingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Setting model
+   */
+  readonly fields: SettingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Setting.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SettingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Setting model
+   */
+  interface SettingFieldRefs {
+    readonly key: FieldRef<"Setting", 'String'>
+    readonly value: FieldRef<"Setting", 'String'>
+    readonly updatedAt: FieldRef<"Setting", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Setting findUnique
+   */
+  export type SettingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * Filter, which Setting to fetch.
+     */
+    where: SettingWhereUniqueInput
+  }
+
+  /**
+   * Setting findUniqueOrThrow
+   */
+  export type SettingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * Filter, which Setting to fetch.
+     */
+    where: SettingWhereUniqueInput
+  }
+
+  /**
+   * Setting findFirst
+   */
+  export type SettingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * Filter, which Setting to fetch.
+     */
+    where?: SettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Settings to fetch.
+     */
+    orderBy?: SettingOrderByWithRelationInput | SettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Settings.
+     */
+    cursor?: SettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Settings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Settings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Settings.
+     */
+    distinct?: SettingScalarFieldEnum | SettingScalarFieldEnum[]
+  }
+
+  /**
+   * Setting findFirstOrThrow
+   */
+  export type SettingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * Filter, which Setting to fetch.
+     */
+    where?: SettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Settings to fetch.
+     */
+    orderBy?: SettingOrderByWithRelationInput | SettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Settings.
+     */
+    cursor?: SettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Settings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Settings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Settings.
+     */
+    distinct?: SettingScalarFieldEnum | SettingScalarFieldEnum[]
+  }
+
+  /**
+   * Setting findMany
+   */
+  export type SettingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * Filter, which Settings to fetch.
+     */
+    where?: SettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Settings to fetch.
+     */
+    orderBy?: SettingOrderByWithRelationInput | SettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Settings.
+     */
+    cursor?: SettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Settings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Settings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Settings.
+     */
+    distinct?: SettingScalarFieldEnum | SettingScalarFieldEnum[]
+  }
+
+  /**
+   * Setting create
+   */
+  export type SettingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Setting.
+     */
+    data: XOR<SettingCreateInput, SettingUncheckedCreateInput>
+  }
+
+  /**
+   * Setting createMany
+   */
+  export type SettingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Settings.
+     */
+    data: SettingCreateManyInput | SettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Setting createManyAndReturn
+   */
+  export type SettingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * The data used to create many Settings.
+     */
+    data: SettingCreateManyInput | SettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Setting update
+   */
+  export type SettingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Setting.
+     */
+    data: XOR<SettingUpdateInput, SettingUncheckedUpdateInput>
+    /**
+     * Choose, which Setting to update.
+     */
+    where: SettingWhereUniqueInput
+  }
+
+  /**
+   * Setting updateMany
+   */
+  export type SettingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Settings.
+     */
+    data: XOR<SettingUpdateManyMutationInput, SettingUncheckedUpdateManyInput>
+    /**
+     * Filter which Settings to update
+     */
+    where?: SettingWhereInput
+    /**
+     * Limit how many Settings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Setting updateManyAndReturn
+   */
+  export type SettingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * The data used to update Settings.
+     */
+    data: XOR<SettingUpdateManyMutationInput, SettingUncheckedUpdateManyInput>
+    /**
+     * Filter which Settings to update
+     */
+    where?: SettingWhereInput
+    /**
+     * Limit how many Settings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Setting upsert
+   */
+  export type SettingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Setting to update in case it exists.
+     */
+    where: SettingWhereUniqueInput
+    /**
+     * In case the Setting found by the `where` argument doesn't exist, create a new Setting with this data.
+     */
+    create: XOR<SettingCreateInput, SettingUncheckedCreateInput>
+    /**
+     * In case the Setting was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SettingUpdateInput, SettingUncheckedUpdateInput>
+  }
+
+  /**
+   * Setting delete
+   */
+  export type SettingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+    /**
+     * Filter which Setting to delete.
+     */
+    where: SettingWhereUniqueInput
+  }
+
+  /**
+   * Setting deleteMany
+   */
+  export type SettingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Settings to delete
+     */
+    where?: SettingWhereInput
+    /**
+     * Limit how many Settings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Setting without action
+   */
+  export type SettingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Setting
+     */
+    select?: SettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Setting
+     */
+    omit?: SettingOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SendLog
+   */
+
+  export type AggregateSendLog = {
+    _count: SendLogCountAggregateOutputType | null
+    _min: SendLogMinAggregateOutputType | null
+    _max: SendLogMaxAggregateOutputType | null
+  }
+
+  export type SendLogMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    templateSlug: string | null
+    sentAt: Date | null
+  }
+
+  export type SendLogMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    templateSlug: string | null
+    sentAt: Date | null
+  }
+
+  export type SendLogCountAggregateOutputType = {
+    id: number
+    userId: number
+    templateSlug: number
+    sentAt: number
+    _all: number
+  }
+
+
+  export type SendLogMinAggregateInputType = {
+    id?: true
+    userId?: true
+    templateSlug?: true
+    sentAt?: true
+  }
+
+  export type SendLogMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    templateSlug?: true
+    sentAt?: true
+  }
+
+  export type SendLogCountAggregateInputType = {
+    id?: true
+    userId?: true
+    templateSlug?: true
+    sentAt?: true
+    _all?: true
+  }
+
+  export type SendLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SendLog to aggregate.
+     */
+    where?: SendLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SendLogs to fetch.
+     */
+    orderBy?: SendLogOrderByWithRelationInput | SendLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SendLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SendLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SendLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SendLogs
+    **/
+    _count?: true | SendLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SendLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SendLogMaxAggregateInputType
+  }
+
+  export type GetSendLogAggregateType<T extends SendLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateSendLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSendLog[P]>
+      : GetScalarType<T[P], AggregateSendLog[P]>
+  }
+
+
+
+
+  export type SendLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SendLogWhereInput
+    orderBy?: SendLogOrderByWithAggregationInput | SendLogOrderByWithAggregationInput[]
+    by: SendLogScalarFieldEnum[] | SendLogScalarFieldEnum
+    having?: SendLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SendLogCountAggregateInputType | true
+    _min?: SendLogMinAggregateInputType
+    _max?: SendLogMaxAggregateInputType
+  }
+
+  export type SendLogGroupByOutputType = {
+    id: string
+    userId: string
+    templateSlug: string
+    sentAt: Date
+    _count: SendLogCountAggregateOutputType | null
+    _min: SendLogMinAggregateOutputType | null
+    _max: SendLogMaxAggregateOutputType | null
+  }
+
+  type GetSendLogGroupByPayload<T extends SendLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SendLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SendLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SendLogGroupByOutputType[P]>
+            : GetScalarType<T[P], SendLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SendLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    templateSlug?: boolean
+    sentAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sendLog"]>
+
+  export type SendLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    templateSlug?: boolean
+    sentAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sendLog"]>
+
+  export type SendLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    templateSlug?: boolean
+    sentAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sendLog"]>
+
+  export type SendLogSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    templateSlug?: boolean
+    sentAt?: boolean
+  }
+
+  export type SendLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "templateSlug" | "sentAt", ExtArgs["result"]["sendLog"]>
+  export type SendLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SendLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SendLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SendLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SendLog"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      templateSlug: string
+      sentAt: Date
+    }, ExtArgs["result"]["sendLog"]>
+    composites: {}
+  }
+
+  type SendLogGetPayload<S extends boolean | null | undefined | SendLogDefaultArgs> = $Result.GetResult<Prisma.$SendLogPayload, S>
+
+  type SendLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SendLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SendLogCountAggregateInputType | true
+    }
+
+  export interface SendLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SendLog'], meta: { name: 'SendLog' } }
+    /**
+     * Find zero or one SendLog that matches the filter.
+     * @param {SendLogFindUniqueArgs} args - Arguments to find a SendLog
+     * @example
+     * // Get one SendLog
+     * const sendLog = await prisma.sendLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SendLogFindUniqueArgs>(args: SelectSubset<T, SendLogFindUniqueArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SendLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SendLogFindUniqueOrThrowArgs} args - Arguments to find a SendLog
+     * @example
+     * // Get one SendLog
+     * const sendLog = await prisma.sendLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SendLogFindUniqueOrThrowArgs>(args: SelectSubset<T, SendLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SendLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SendLogFindFirstArgs} args - Arguments to find a SendLog
+     * @example
+     * // Get one SendLog
+     * const sendLog = await prisma.sendLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SendLogFindFirstArgs>(args?: SelectSubset<T, SendLogFindFirstArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SendLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SendLogFindFirstOrThrowArgs} args - Arguments to find a SendLog
+     * @example
+     * // Get one SendLog
+     * const sendLog = await prisma.sendLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SendLogFindFirstOrThrowArgs>(args?: SelectSubset<T, SendLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SendLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SendLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SendLogs
+     * const sendLogs = await prisma.sendLog.findMany()
+     * 
+     * // Get first 10 SendLogs
+     * const sendLogs = await prisma.sendLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sendLogWithIdOnly = await prisma.sendLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SendLogFindManyArgs>(args?: SelectSubset<T, SendLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SendLog.
+     * @param {SendLogCreateArgs} args - Arguments to create a SendLog.
+     * @example
+     * // Create one SendLog
+     * const SendLog = await prisma.sendLog.create({
+     *   data: {
+     *     // ... data to create a SendLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends SendLogCreateArgs>(args: SelectSubset<T, SendLogCreateArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SendLogs.
+     * @param {SendLogCreateManyArgs} args - Arguments to create many SendLogs.
+     * @example
+     * // Create many SendLogs
+     * const sendLog = await prisma.sendLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SendLogCreateManyArgs>(args?: SelectSubset<T, SendLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SendLogs and returns the data saved in the database.
+     * @param {SendLogCreateManyAndReturnArgs} args - Arguments to create many SendLogs.
+     * @example
+     * // Create many SendLogs
+     * const sendLog = await prisma.sendLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SendLogs and only return the `id`
+     * const sendLogWithIdOnly = await prisma.sendLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SendLogCreateManyAndReturnArgs>(args?: SelectSubset<T, SendLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SendLog.
+     * @param {SendLogDeleteArgs} args - Arguments to delete one SendLog.
+     * @example
+     * // Delete one SendLog
+     * const SendLog = await prisma.sendLog.delete({
+     *   where: {
+     *     // ... filter to delete one SendLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SendLogDeleteArgs>(args: SelectSubset<T, SendLogDeleteArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SendLog.
+     * @param {SendLogUpdateArgs} args - Arguments to update one SendLog.
+     * @example
+     * // Update one SendLog
+     * const sendLog = await prisma.sendLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SendLogUpdateArgs>(args: SelectSubset<T, SendLogUpdateArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SendLogs.
+     * @param {SendLogDeleteManyArgs} args - Arguments to filter SendLogs to delete.
+     * @example
+     * // Delete a few SendLogs
+     * const { count } = await prisma.sendLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SendLogDeleteManyArgs>(args?: SelectSubset<T, SendLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SendLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SendLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SendLogs
+     * const sendLog = await prisma.sendLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SendLogUpdateManyArgs>(args: SelectSubset<T, SendLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SendLogs and returns the data updated in the database.
+     * @param {SendLogUpdateManyAndReturnArgs} args - Arguments to update many SendLogs.
+     * @example
+     * // Update many SendLogs
+     * const sendLog = await prisma.sendLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SendLogs and only return the `id`
+     * const sendLogWithIdOnly = await prisma.sendLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SendLogUpdateManyAndReturnArgs>(args: SelectSubset<T, SendLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SendLog.
+     * @param {SendLogUpsertArgs} args - Arguments to update or create a SendLog.
+     * @example
+     * // Update or create a SendLog
+     * const sendLog = await prisma.sendLog.upsert({
+     *   create: {
+     *     // ... data to create a SendLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SendLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SendLogUpsertArgs>(args: SelectSubset<T, SendLogUpsertArgs<ExtArgs>>): Prisma__SendLogClient<$Result.GetResult<Prisma.$SendLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SendLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SendLogCountArgs} args - Arguments to filter SendLogs to count.
+     * @example
+     * // Count the number of SendLogs
+     * const count = await prisma.sendLog.count({
+     *   where: {
+     *     // ... the filter for the SendLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends SendLogCountArgs>(
+      args?: Subset<T, SendLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SendLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SendLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SendLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SendLogAggregateArgs>(args: Subset<T, SendLogAggregateArgs>): Prisma.PrismaPromise<GetSendLogAggregateType<T>>
+
+    /**
+     * Group by SendLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SendLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SendLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SendLogGroupByArgs['orderBy'] }
+        : { orderBy?: SendLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SendLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSendLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SendLog model
+   */
+  readonly fields: SendLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SendLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SendLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SendLog model
+   */
+  interface SendLogFieldRefs {
+    readonly id: FieldRef<"SendLog", 'String'>
+    readonly userId: FieldRef<"SendLog", 'String'>
+    readonly templateSlug: FieldRef<"SendLog", 'String'>
+    readonly sentAt: FieldRef<"SendLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SendLog findUnique
+   */
+  export type SendLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SendLog to fetch.
+     */
+    where: SendLogWhereUniqueInput
+  }
+
+  /**
+   * SendLog findUniqueOrThrow
+   */
+  export type SendLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SendLog to fetch.
+     */
+    where: SendLogWhereUniqueInput
+  }
+
+  /**
+   * SendLog findFirst
+   */
+  export type SendLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SendLog to fetch.
+     */
+    where?: SendLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SendLogs to fetch.
+     */
+    orderBy?: SendLogOrderByWithRelationInput | SendLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SendLogs.
+     */
+    cursor?: SendLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SendLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SendLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SendLogs.
+     */
+    distinct?: SendLogScalarFieldEnum | SendLogScalarFieldEnum[]
+  }
+
+  /**
+   * SendLog findFirstOrThrow
+   */
+  export type SendLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SendLog to fetch.
+     */
+    where?: SendLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SendLogs to fetch.
+     */
+    orderBy?: SendLogOrderByWithRelationInput | SendLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SendLogs.
+     */
+    cursor?: SendLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SendLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SendLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SendLogs.
+     */
+    distinct?: SendLogScalarFieldEnum | SendLogScalarFieldEnum[]
+  }
+
+  /**
+   * SendLog findMany
+   */
+  export type SendLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SendLogs to fetch.
+     */
+    where?: SendLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SendLogs to fetch.
+     */
+    orderBy?: SendLogOrderByWithRelationInput | SendLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SendLogs.
+     */
+    cursor?: SendLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SendLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SendLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SendLogs.
+     */
+    distinct?: SendLogScalarFieldEnum | SendLogScalarFieldEnum[]
+  }
+
+  /**
+   * SendLog create
+   */
+  export type SendLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SendLog.
+     */
+    data: XOR<SendLogCreateInput, SendLogUncheckedCreateInput>
+  }
+
+  /**
+   * SendLog createMany
+   */
+  export type SendLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SendLogs.
+     */
+    data: SendLogCreateManyInput | SendLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SendLog createManyAndReturn
+   */
+  export type SendLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many SendLogs.
+     */
+    data: SendLogCreateManyInput | SendLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SendLog update
+   */
+  export type SendLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SendLog.
+     */
+    data: XOR<SendLogUpdateInput, SendLogUncheckedUpdateInput>
+    /**
+     * Choose, which SendLog to update.
+     */
+    where: SendLogWhereUniqueInput
+  }
+
+  /**
+   * SendLog updateMany
+   */
+  export type SendLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SendLogs.
+     */
+    data: XOR<SendLogUpdateManyMutationInput, SendLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SendLogs to update
+     */
+    where?: SendLogWhereInput
+    /**
+     * Limit how many SendLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SendLog updateManyAndReturn
+   */
+  export type SendLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * The data used to update SendLogs.
+     */
+    data: XOR<SendLogUpdateManyMutationInput, SendLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SendLogs to update
+     */
+    where?: SendLogWhereInput
+    /**
+     * Limit how many SendLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SendLog upsert
+   */
+  export type SendLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SendLog to update in case it exists.
+     */
+    where: SendLogWhereUniqueInput
+    /**
+     * In case the SendLog found by the `where` argument doesn't exist, create a new SendLog with this data.
+     */
+    create: XOR<SendLogCreateInput, SendLogUncheckedCreateInput>
+    /**
+     * In case the SendLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SendLogUpdateInput, SendLogUncheckedUpdateInput>
+  }
+
+  /**
+   * SendLog delete
+   */
+  export type SendLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+    /**
+     * Filter which SendLog to delete.
+     */
+    where: SendLogWhereUniqueInput
+  }
+
+  /**
+   * SendLog deleteMany
+   */
+  export type SendLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SendLogs to delete
+     */
+    where?: SendLogWhereInput
+    /**
+     * Limit how many SendLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SendLog without action
+   */
+  export type SendLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SendLog
+     */
+    select?: SendLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SendLog
+     */
+    omit?: SendLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SendLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -5755,6 +10388,18 @@ export namespace Prisma {
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const BehaviorEventScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    event: 'event',
+    lessonId: 'lessonId',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type BehaviorEventScalarFieldEnum = (typeof BehaviorEventScalarFieldEnum)[keyof typeof BehaviorEventScalarFieldEnum]
 
 
   export const ModuleScalarFieldEnum: {
@@ -5793,12 +10438,55 @@ export namespace Prisma {
   export type LessonProgressScalarFieldEnum = (typeof LessonProgressScalarFieldEnum)[keyof typeof LessonProgressScalarFieldEnum]
 
 
+  export const EmailTemplateScalarFieldEnum: {
+    id: 'id',
+    slug: 'slug',
+    name: 'name',
+    channel: 'channel',
+    triggerEvent: 'triggerEvent',
+    subject: 'subject',
+    html: 'html',
+    delayDays: 'delayDays',
+    active: 'active',
+    createdAt: 'createdAt'
+  };
+
+  export type EmailTemplateScalarFieldEnum = (typeof EmailTemplateScalarFieldEnum)[keyof typeof EmailTemplateScalarFieldEnum]
+
+
+  export const SettingScalarFieldEnum: {
+    key: 'key',
+    value: 'value',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeof SettingScalarFieldEnum]
+
+
+  export const SendLogScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    templateSlug: 'templateSlug',
+    sentAt: 'sentAt'
+  };
+
+  export type SendLogScalarFieldEnum = (typeof SendLogScalarFieldEnum)[keyof typeof SendLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const QueryMode: {
@@ -5815,6 +10503,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -5851,6 +10548,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -5861,6 +10572,13 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -5894,6 +10612,8 @@ export namespace Prisma {
     role?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     lessonProgress?: LessonProgressListRelationFilter
+    behaviorEvents?: BehaviorEventListRelationFilter
+    sendLogs?: SendLogListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -5906,6 +10626,8 @@ export namespace Prisma {
     role?: SortOrder
     createdAt?: SortOrder
     lessonProgress?: LessonProgressOrderByRelationAggregateInput
+    behaviorEvents?: BehaviorEventOrderByRelationAggregateInput
+    sendLogs?: SendLogOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -5921,6 +10643,8 @@ export namespace Prisma {
     role?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     lessonProgress?: LessonProgressListRelationFilter
+    behaviorEvents?: BehaviorEventListRelationFilter
+    sendLogs?: SendLogListRelationFilter
   }, "id" | "email" | "phone">
 
   export type UserOrderByWithAggregationInput = {
@@ -5949,6 +10673,66 @@ export namespace Prisma {
     contactMethod?: StringWithAggregatesFilter<"User"> | string
     role?: StringWithAggregatesFilter<"User"> | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type BehaviorEventWhereInput = {
+    AND?: BehaviorEventWhereInput | BehaviorEventWhereInput[]
+    OR?: BehaviorEventWhereInput[]
+    NOT?: BehaviorEventWhereInput | BehaviorEventWhereInput[]
+    id?: StringFilter<"BehaviorEvent"> | string
+    userId?: StringFilter<"BehaviorEvent"> | string
+    event?: StringFilter<"BehaviorEvent"> | string
+    lessonId?: StringNullableFilter<"BehaviorEvent"> | string | null
+    metadata?: JsonNullableFilter<"BehaviorEvent">
+    createdAt?: DateTimeFilter<"BehaviorEvent"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type BehaviorEventOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    event?: SortOrder
+    lessonId?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type BehaviorEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BehaviorEventWhereInput | BehaviorEventWhereInput[]
+    OR?: BehaviorEventWhereInput[]
+    NOT?: BehaviorEventWhereInput | BehaviorEventWhereInput[]
+    userId?: StringFilter<"BehaviorEvent"> | string
+    event?: StringFilter<"BehaviorEvent"> | string
+    lessonId?: StringNullableFilter<"BehaviorEvent"> | string | null
+    metadata?: JsonNullableFilter<"BehaviorEvent">
+    createdAt?: DateTimeFilter<"BehaviorEvent"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type BehaviorEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    event?: SortOrder
+    lessonId?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: BehaviorEventCountOrderByAggregateInput
+    _max?: BehaviorEventMaxOrderByAggregateInput
+    _min?: BehaviorEventMinOrderByAggregateInput
+  }
+
+  export type BehaviorEventScalarWhereWithAggregatesInput = {
+    AND?: BehaviorEventScalarWhereWithAggregatesInput | BehaviorEventScalarWhereWithAggregatesInput[]
+    OR?: BehaviorEventScalarWhereWithAggregatesInput[]
+    NOT?: BehaviorEventScalarWhereWithAggregatesInput | BehaviorEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BehaviorEvent"> | string
+    userId?: StringWithAggregatesFilter<"BehaviorEvent"> | string
+    event?: StringWithAggregatesFilter<"BehaviorEvent"> | string
+    lessonId?: StringNullableWithAggregatesFilter<"BehaviorEvent"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"BehaviorEvent">
+    createdAt?: DateTimeWithAggregatesFilter<"BehaviorEvent"> | Date | string
   }
 
   export type ModuleWhereInput = {
@@ -6144,6 +10928,177 @@ export namespace Prisma {
     timeSpent?: IntWithAggregatesFilter<"LessonProgress"> | number
   }
 
+  export type EmailTemplateWhereInput = {
+    AND?: EmailTemplateWhereInput | EmailTemplateWhereInput[]
+    OR?: EmailTemplateWhereInput[]
+    NOT?: EmailTemplateWhereInput | EmailTemplateWhereInput[]
+    id?: StringFilter<"EmailTemplate"> | string
+    slug?: StringFilter<"EmailTemplate"> | string
+    name?: StringFilter<"EmailTemplate"> | string
+    channel?: StringFilter<"EmailTemplate"> | string
+    triggerEvent?: StringFilter<"EmailTemplate"> | string
+    subject?: StringFilter<"EmailTemplate"> | string
+    html?: StringFilter<"EmailTemplate"> | string
+    delayDays?: IntFilter<"EmailTemplate"> | number
+    active?: BoolFilter<"EmailTemplate"> | boolean
+    createdAt?: DateTimeFilter<"EmailTemplate"> | Date | string
+  }
+
+  export type EmailTemplateOrderByWithRelationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    channel?: SortOrder
+    triggerEvent?: SortOrder
+    subject?: SortOrder
+    html?: SortOrder
+    delayDays?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmailTemplateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    slug?: string
+    AND?: EmailTemplateWhereInput | EmailTemplateWhereInput[]
+    OR?: EmailTemplateWhereInput[]
+    NOT?: EmailTemplateWhereInput | EmailTemplateWhereInput[]
+    name?: StringFilter<"EmailTemplate"> | string
+    channel?: StringFilter<"EmailTemplate"> | string
+    triggerEvent?: StringFilter<"EmailTemplate"> | string
+    subject?: StringFilter<"EmailTemplate"> | string
+    html?: StringFilter<"EmailTemplate"> | string
+    delayDays?: IntFilter<"EmailTemplate"> | number
+    active?: BoolFilter<"EmailTemplate"> | boolean
+    createdAt?: DateTimeFilter<"EmailTemplate"> | Date | string
+  }, "id" | "slug">
+
+  export type EmailTemplateOrderByWithAggregationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    channel?: SortOrder
+    triggerEvent?: SortOrder
+    subject?: SortOrder
+    html?: SortOrder
+    delayDays?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    _count?: EmailTemplateCountOrderByAggregateInput
+    _avg?: EmailTemplateAvgOrderByAggregateInput
+    _max?: EmailTemplateMaxOrderByAggregateInput
+    _min?: EmailTemplateMinOrderByAggregateInput
+    _sum?: EmailTemplateSumOrderByAggregateInput
+  }
+
+  export type EmailTemplateScalarWhereWithAggregatesInput = {
+    AND?: EmailTemplateScalarWhereWithAggregatesInput | EmailTemplateScalarWhereWithAggregatesInput[]
+    OR?: EmailTemplateScalarWhereWithAggregatesInput[]
+    NOT?: EmailTemplateScalarWhereWithAggregatesInput | EmailTemplateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EmailTemplate"> | string
+    slug?: StringWithAggregatesFilter<"EmailTemplate"> | string
+    name?: StringWithAggregatesFilter<"EmailTemplate"> | string
+    channel?: StringWithAggregatesFilter<"EmailTemplate"> | string
+    triggerEvent?: StringWithAggregatesFilter<"EmailTemplate"> | string
+    subject?: StringWithAggregatesFilter<"EmailTemplate"> | string
+    html?: StringWithAggregatesFilter<"EmailTemplate"> | string
+    delayDays?: IntWithAggregatesFilter<"EmailTemplate"> | number
+    active?: BoolWithAggregatesFilter<"EmailTemplate"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"EmailTemplate"> | Date | string
+  }
+
+  export type SettingWhereInput = {
+    AND?: SettingWhereInput | SettingWhereInput[]
+    OR?: SettingWhereInput[]
+    NOT?: SettingWhereInput | SettingWhereInput[]
+    key?: StringFilter<"Setting"> | string
+    value?: StringFilter<"Setting"> | string
+    updatedAt?: DateTimeFilter<"Setting"> | Date | string
+  }
+
+  export type SettingOrderByWithRelationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SettingWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: SettingWhereInput | SettingWhereInput[]
+    OR?: SettingWhereInput[]
+    NOT?: SettingWhereInput | SettingWhereInput[]
+    value?: StringFilter<"Setting"> | string
+    updatedAt?: DateTimeFilter<"Setting"> | Date | string
+  }, "key">
+
+  export type SettingOrderByWithAggregationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SettingCountOrderByAggregateInput
+    _max?: SettingMaxOrderByAggregateInput
+    _min?: SettingMinOrderByAggregateInput
+  }
+
+  export type SettingScalarWhereWithAggregatesInput = {
+    AND?: SettingScalarWhereWithAggregatesInput | SettingScalarWhereWithAggregatesInput[]
+    OR?: SettingScalarWhereWithAggregatesInput[]
+    NOT?: SettingScalarWhereWithAggregatesInput | SettingScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"Setting"> | string
+    value?: StringWithAggregatesFilter<"Setting"> | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Setting"> | Date | string
+  }
+
+  export type SendLogWhereInput = {
+    AND?: SendLogWhereInput | SendLogWhereInput[]
+    OR?: SendLogWhereInput[]
+    NOT?: SendLogWhereInput | SendLogWhereInput[]
+    id?: StringFilter<"SendLog"> | string
+    userId?: StringFilter<"SendLog"> | string
+    templateSlug?: StringFilter<"SendLog"> | string
+    sentAt?: DateTimeFilter<"SendLog"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SendLogOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    templateSlug?: SortOrder
+    sentAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SendLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SendLogWhereInput | SendLogWhereInput[]
+    OR?: SendLogWhereInput[]
+    NOT?: SendLogWhereInput | SendLogWhereInput[]
+    userId?: StringFilter<"SendLog"> | string
+    templateSlug?: StringFilter<"SendLog"> | string
+    sentAt?: DateTimeFilter<"SendLog"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type SendLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    templateSlug?: SortOrder
+    sentAt?: SortOrder
+    _count?: SendLogCountOrderByAggregateInput
+    _max?: SendLogMaxOrderByAggregateInput
+    _min?: SendLogMinOrderByAggregateInput
+  }
+
+  export type SendLogScalarWhereWithAggregatesInput = {
+    AND?: SendLogScalarWhereWithAggregatesInput | SendLogScalarWhereWithAggregatesInput[]
+    OR?: SendLogScalarWhereWithAggregatesInput[]
+    NOT?: SendLogScalarWhereWithAggregatesInput | SendLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SendLog"> | string
+    userId?: StringWithAggregatesFilter<"SendLog"> | string
+    templateSlug?: StringWithAggregatesFilter<"SendLog"> | string
+    sentAt?: DateTimeWithAggregatesFilter<"SendLog"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name: string
@@ -6154,6 +11109,8 @@ export namespace Prisma {
     role?: string
     createdAt?: Date | string
     lessonProgress?: LessonProgressCreateNestedManyWithoutUserInput
+    behaviorEvents?: BehaviorEventCreateNestedManyWithoutUserInput
+    sendLogs?: SendLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -6166,6 +11123,8 @@ export namespace Prisma {
     role?: string
     createdAt?: Date | string
     lessonProgress?: LessonProgressUncheckedCreateNestedManyWithoutUserInput
+    behaviorEvents?: BehaviorEventUncheckedCreateNestedManyWithoutUserInput
+    sendLogs?: SendLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -6178,6 +11137,8 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonProgress?: LessonProgressUpdateManyWithoutUserNestedInput
+    behaviorEvents?: BehaviorEventUpdateManyWithoutUserNestedInput
+    sendLogs?: SendLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -6190,6 +11151,8 @@ export namespace Prisma {
     role?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lessonProgress?: LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+    behaviorEvents?: BehaviorEventUncheckedUpdateManyWithoutUserNestedInput
+    sendLogs?: SendLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -6222,6 +11185,68 @@ export namespace Prisma {
     passwordHash?: StringFieldUpdateOperationsInput | string
     contactMethod?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BehaviorEventCreateInput = {
+    id?: string
+    event: string
+    lessonId?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutBehaviorEventsInput
+  }
+
+  export type BehaviorEventUncheckedCreateInput = {
+    id?: string
+    userId: string
+    event: string
+    lessonId?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type BehaviorEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event?: StringFieldUpdateOperationsInput | string
+    lessonId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutBehaviorEventsNestedInput
+  }
+
+  export type BehaviorEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    event?: StringFieldUpdateOperationsInput | string
+    lessonId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BehaviorEventCreateManyInput = {
+    id?: string
+    userId: string
+    event: string
+    lessonId?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type BehaviorEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event?: StringFieldUpdateOperationsInput | string
+    lessonId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BehaviorEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    event?: StringFieldUpdateOperationsInput | string
+    lessonId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6419,6 +11444,187 @@ export namespace Prisma {
     timeSpent?: IntFieldUpdateOperationsInput | number
   }
 
+  export type EmailTemplateCreateInput = {
+    id?: string
+    slug: string
+    name: string
+    channel?: string
+    triggerEvent: string
+    subject: string
+    html: string
+    delayDays?: number
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type EmailTemplateUncheckedCreateInput = {
+    id?: string
+    slug: string
+    name: string
+    channel?: string
+    triggerEvent: string
+    subject: string
+    html: string
+    delayDays?: number
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type EmailTemplateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    html?: StringFieldUpdateOperationsInput | string
+    delayDays?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailTemplateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    html?: StringFieldUpdateOperationsInput | string
+    delayDays?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailTemplateCreateManyInput = {
+    id?: string
+    slug: string
+    name: string
+    channel?: string
+    triggerEvent: string
+    subject: string
+    html: string
+    delayDays?: number
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type EmailTemplateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    html?: StringFieldUpdateOperationsInput | string
+    delayDays?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailTemplateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    html?: StringFieldUpdateOperationsInput | string
+    delayDays?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SettingCreateInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type SettingUncheckedCreateInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type SettingUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SettingUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SettingCreateManyInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type SettingUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SettingUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SendLogCreateInput = {
+    id?: string
+    templateSlug: string
+    sentAt?: Date | string
+    user: UserCreateNestedOneWithoutSendLogsInput
+  }
+
+  export type SendLogUncheckedCreateInput = {
+    id?: string
+    userId: string
+    templateSlug: string
+    sentAt?: Date | string
+  }
+
+  export type SendLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateSlug?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSendLogsNestedInput
+  }
+
+  export type SendLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    templateSlug?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SendLogCreateManyInput = {
+    id?: string
+    userId: string
+    templateSlug: string
+    sentAt?: Date | string
+  }
+
+  export type SendLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateSlug?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SendLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    templateSlug?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -6466,12 +11672,32 @@ export namespace Prisma {
     none?: LessonProgressWhereInput
   }
 
+  export type BehaviorEventListRelationFilter = {
+    every?: BehaviorEventWhereInput
+    some?: BehaviorEventWhereInput
+    none?: BehaviorEventWhereInput
+  }
+
+  export type SendLogListRelationFilter = {
+    every?: SendLogWhereInput
+    some?: SendLogWhereInput
+    none?: SendLogWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
   }
 
   export type LessonProgressOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BehaviorEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SendLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -6556,6 +11782,85 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type BehaviorEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    event?: SortOrder
+    lessonId?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BehaviorEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    event?: SortOrder
+    lessonId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BehaviorEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    event?: SortOrder
+    lessonId?: SortOrder
+    createdAt?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -6680,11 +11985,6 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
-  }
-
   export type LessonScalarRelationFilter = {
     is?: LessonWhereInput
     isNot?: LessonWhereInput
@@ -6747,6 +12047,105 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type EmailTemplateCountOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    channel?: SortOrder
+    triggerEvent?: SortOrder
+    subject?: SortOrder
+    html?: SortOrder
+    delayDays?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmailTemplateAvgOrderByAggregateInput = {
+    delayDays?: SortOrder
+  }
+
+  export type EmailTemplateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    channel?: SortOrder
+    triggerEvent?: SortOrder
+    subject?: SortOrder
+    html?: SortOrder
+    delayDays?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmailTemplateMinOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    channel?: SortOrder
+    triggerEvent?: SortOrder
+    subject?: SortOrder
+    html?: SortOrder
+    delayDays?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmailTemplateSumOrderByAggregateInput = {
+    delayDays?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type SettingCountOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SettingMaxOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SettingMinOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SendLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    templateSlug?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type SendLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    templateSlug?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type SendLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    templateSlug?: SortOrder
+    sentAt?: SortOrder
+  }
+
   export type LessonProgressCreateNestedManyWithoutUserInput = {
     create?: XOR<LessonProgressCreateWithoutUserInput, LessonProgressUncheckedCreateWithoutUserInput> | LessonProgressCreateWithoutUserInput[] | LessonProgressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LessonProgressCreateOrConnectWithoutUserInput | LessonProgressCreateOrConnectWithoutUserInput[]
@@ -6754,11 +12153,39 @@ export namespace Prisma {
     connect?: LessonProgressWhereUniqueInput | LessonProgressWhereUniqueInput[]
   }
 
+  export type BehaviorEventCreateNestedManyWithoutUserInput = {
+    create?: XOR<BehaviorEventCreateWithoutUserInput, BehaviorEventUncheckedCreateWithoutUserInput> | BehaviorEventCreateWithoutUserInput[] | BehaviorEventUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BehaviorEventCreateOrConnectWithoutUserInput | BehaviorEventCreateOrConnectWithoutUserInput[]
+    createMany?: BehaviorEventCreateManyUserInputEnvelope
+    connect?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+  }
+
+  export type SendLogCreateNestedManyWithoutUserInput = {
+    create?: XOR<SendLogCreateWithoutUserInput, SendLogUncheckedCreateWithoutUserInput> | SendLogCreateWithoutUserInput[] | SendLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SendLogCreateOrConnectWithoutUserInput | SendLogCreateOrConnectWithoutUserInput[]
+    createMany?: SendLogCreateManyUserInputEnvelope
+    connect?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+  }
+
   export type LessonProgressUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<LessonProgressCreateWithoutUserInput, LessonProgressUncheckedCreateWithoutUserInput> | LessonProgressCreateWithoutUserInput[] | LessonProgressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LessonProgressCreateOrConnectWithoutUserInput | LessonProgressCreateOrConnectWithoutUserInput[]
     createMany?: LessonProgressCreateManyUserInputEnvelope
     connect?: LessonProgressWhereUniqueInput | LessonProgressWhereUniqueInput[]
+  }
+
+  export type BehaviorEventUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<BehaviorEventCreateWithoutUserInput, BehaviorEventUncheckedCreateWithoutUserInput> | BehaviorEventCreateWithoutUserInput[] | BehaviorEventUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BehaviorEventCreateOrConnectWithoutUserInput | BehaviorEventCreateOrConnectWithoutUserInput[]
+    createMany?: BehaviorEventCreateManyUserInputEnvelope
+    connect?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+  }
+
+  export type SendLogUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SendLogCreateWithoutUserInput, SendLogUncheckedCreateWithoutUserInput> | SendLogCreateWithoutUserInput[] | SendLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SendLogCreateOrConnectWithoutUserInput | SendLogCreateOrConnectWithoutUserInput[]
+    createMany?: SendLogCreateManyUserInputEnvelope
+    connect?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -6787,6 +12214,34 @@ export namespace Prisma {
     deleteMany?: LessonProgressScalarWhereInput | LessonProgressScalarWhereInput[]
   }
 
+  export type BehaviorEventUpdateManyWithoutUserNestedInput = {
+    create?: XOR<BehaviorEventCreateWithoutUserInput, BehaviorEventUncheckedCreateWithoutUserInput> | BehaviorEventCreateWithoutUserInput[] | BehaviorEventUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BehaviorEventCreateOrConnectWithoutUserInput | BehaviorEventCreateOrConnectWithoutUserInput[]
+    upsert?: BehaviorEventUpsertWithWhereUniqueWithoutUserInput | BehaviorEventUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BehaviorEventCreateManyUserInputEnvelope
+    set?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    disconnect?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    delete?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    connect?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    update?: BehaviorEventUpdateWithWhereUniqueWithoutUserInput | BehaviorEventUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: BehaviorEventUpdateManyWithWhereWithoutUserInput | BehaviorEventUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: BehaviorEventScalarWhereInput | BehaviorEventScalarWhereInput[]
+  }
+
+  export type SendLogUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SendLogCreateWithoutUserInput, SendLogUncheckedCreateWithoutUserInput> | SendLogCreateWithoutUserInput[] | SendLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SendLogCreateOrConnectWithoutUserInput | SendLogCreateOrConnectWithoutUserInput[]
+    upsert?: SendLogUpsertWithWhereUniqueWithoutUserInput | SendLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SendLogCreateManyUserInputEnvelope
+    set?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    disconnect?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    delete?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    connect?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    update?: SendLogUpdateWithWhereUniqueWithoutUserInput | SendLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SendLogUpdateManyWithWhereWithoutUserInput | SendLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SendLogScalarWhereInput | SendLogScalarWhereInput[]
+  }
+
   export type LessonProgressUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<LessonProgressCreateWithoutUserInput, LessonProgressUncheckedCreateWithoutUserInput> | LessonProgressCreateWithoutUserInput[] | LessonProgressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LessonProgressCreateOrConnectWithoutUserInput | LessonProgressCreateOrConnectWithoutUserInput[]
@@ -6799,6 +12254,48 @@ export namespace Prisma {
     update?: LessonProgressUpdateWithWhereUniqueWithoutUserInput | LessonProgressUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: LessonProgressUpdateManyWithWhereWithoutUserInput | LessonProgressUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: LessonProgressScalarWhereInput | LessonProgressScalarWhereInput[]
+  }
+
+  export type BehaviorEventUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<BehaviorEventCreateWithoutUserInput, BehaviorEventUncheckedCreateWithoutUserInput> | BehaviorEventCreateWithoutUserInput[] | BehaviorEventUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BehaviorEventCreateOrConnectWithoutUserInput | BehaviorEventCreateOrConnectWithoutUserInput[]
+    upsert?: BehaviorEventUpsertWithWhereUniqueWithoutUserInput | BehaviorEventUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BehaviorEventCreateManyUserInputEnvelope
+    set?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    disconnect?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    delete?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    connect?: BehaviorEventWhereUniqueInput | BehaviorEventWhereUniqueInput[]
+    update?: BehaviorEventUpdateWithWhereUniqueWithoutUserInput | BehaviorEventUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: BehaviorEventUpdateManyWithWhereWithoutUserInput | BehaviorEventUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: BehaviorEventScalarWhereInput | BehaviorEventScalarWhereInput[]
+  }
+
+  export type SendLogUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SendLogCreateWithoutUserInput, SendLogUncheckedCreateWithoutUserInput> | SendLogCreateWithoutUserInput[] | SendLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SendLogCreateOrConnectWithoutUserInput | SendLogCreateOrConnectWithoutUserInput[]
+    upsert?: SendLogUpsertWithWhereUniqueWithoutUserInput | SendLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SendLogCreateManyUserInputEnvelope
+    set?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    disconnect?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    delete?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    connect?: SendLogWhereUniqueInput | SendLogWhereUniqueInput[]
+    update?: SendLogUpdateWithWhereUniqueWithoutUserInput | SendLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SendLogUpdateManyWithWhereWithoutUserInput | SendLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SendLogScalarWhereInput | SendLogScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutBehaviorEventsInput = {
+    create?: XOR<UserCreateWithoutBehaviorEventsInput, UserUncheckedCreateWithoutBehaviorEventsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutBehaviorEventsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutBehaviorEventsNestedInput = {
+    create?: XOR<UserCreateWithoutBehaviorEventsInput, UserUncheckedCreateWithoutBehaviorEventsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutBehaviorEventsInput
+    upsert?: UserUpsertWithoutBehaviorEventsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutBehaviorEventsInput, UserUpdateWithoutBehaviorEventsInput>, UserUncheckedUpdateWithoutBehaviorEventsInput>
   }
 
   export type LessonCreateNestedManyWithoutModuleInput = {
@@ -6939,6 +12436,24 @@ export namespace Prisma {
     update?: XOR<XOR<LessonUpdateToOneWithWhereWithoutLessonProgressInput, LessonUpdateWithoutLessonProgressInput>, LessonUncheckedUpdateWithoutLessonProgressInput>
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type UserCreateNestedOneWithoutSendLogsInput = {
+    create?: XOR<UserCreateWithoutSendLogsInput, UserUncheckedCreateWithoutSendLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSendLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutSendLogsNestedInput = {
+    create?: XOR<UserCreateWithoutSendLogsInput, UserUncheckedCreateWithoutSendLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSendLogsInput
+    upsert?: UserUpsertWithoutSendLogsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSendLogsInput, UserUpdateWithoutSendLogsInput>, UserUncheckedUpdateWithoutSendLogsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -7047,6 +12562,29 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
@@ -7100,6 +12638,19 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type LessonProgressCreateWithoutUserInput = {
     id?: string
     status?: string
@@ -7125,6 +12676,54 @@ export namespace Prisma {
 
   export type LessonProgressCreateManyUserInputEnvelope = {
     data: LessonProgressCreateManyUserInput | LessonProgressCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BehaviorEventCreateWithoutUserInput = {
+    id?: string
+    event: string
+    lessonId?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type BehaviorEventUncheckedCreateWithoutUserInput = {
+    id?: string
+    event: string
+    lessonId?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type BehaviorEventCreateOrConnectWithoutUserInput = {
+    where: BehaviorEventWhereUniqueInput
+    create: XOR<BehaviorEventCreateWithoutUserInput, BehaviorEventUncheckedCreateWithoutUserInput>
+  }
+
+  export type BehaviorEventCreateManyUserInputEnvelope = {
+    data: BehaviorEventCreateManyUserInput | BehaviorEventCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SendLogCreateWithoutUserInput = {
+    id?: string
+    templateSlug: string
+    sentAt?: Date | string
+  }
+
+  export type SendLogUncheckedCreateWithoutUserInput = {
+    id?: string
+    templateSlug: string
+    sentAt?: Date | string
+  }
+
+  export type SendLogCreateOrConnectWithoutUserInput = {
+    where: SendLogWhereUniqueInput
+    create: XOR<SendLogCreateWithoutUserInput, SendLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type SendLogCreateManyUserInputEnvelope = {
+    data: SendLogCreateManyUserInput | SendLogCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -7155,6 +12754,128 @@ export namespace Prisma {
     startedAt?: DateTimeNullableFilter<"LessonProgress"> | Date | string | null
     completedAt?: DateTimeNullableFilter<"LessonProgress"> | Date | string | null
     timeSpent?: IntFilter<"LessonProgress"> | number
+  }
+
+  export type BehaviorEventUpsertWithWhereUniqueWithoutUserInput = {
+    where: BehaviorEventWhereUniqueInput
+    update: XOR<BehaviorEventUpdateWithoutUserInput, BehaviorEventUncheckedUpdateWithoutUserInput>
+    create: XOR<BehaviorEventCreateWithoutUserInput, BehaviorEventUncheckedCreateWithoutUserInput>
+  }
+
+  export type BehaviorEventUpdateWithWhereUniqueWithoutUserInput = {
+    where: BehaviorEventWhereUniqueInput
+    data: XOR<BehaviorEventUpdateWithoutUserInput, BehaviorEventUncheckedUpdateWithoutUserInput>
+  }
+
+  export type BehaviorEventUpdateManyWithWhereWithoutUserInput = {
+    where: BehaviorEventScalarWhereInput
+    data: XOR<BehaviorEventUpdateManyMutationInput, BehaviorEventUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type BehaviorEventScalarWhereInput = {
+    AND?: BehaviorEventScalarWhereInput | BehaviorEventScalarWhereInput[]
+    OR?: BehaviorEventScalarWhereInput[]
+    NOT?: BehaviorEventScalarWhereInput | BehaviorEventScalarWhereInput[]
+    id?: StringFilter<"BehaviorEvent"> | string
+    userId?: StringFilter<"BehaviorEvent"> | string
+    event?: StringFilter<"BehaviorEvent"> | string
+    lessonId?: StringNullableFilter<"BehaviorEvent"> | string | null
+    metadata?: JsonNullableFilter<"BehaviorEvent">
+    createdAt?: DateTimeFilter<"BehaviorEvent"> | Date | string
+  }
+
+  export type SendLogUpsertWithWhereUniqueWithoutUserInput = {
+    where: SendLogWhereUniqueInput
+    update: XOR<SendLogUpdateWithoutUserInput, SendLogUncheckedUpdateWithoutUserInput>
+    create: XOR<SendLogCreateWithoutUserInput, SendLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type SendLogUpdateWithWhereUniqueWithoutUserInput = {
+    where: SendLogWhereUniqueInput
+    data: XOR<SendLogUpdateWithoutUserInput, SendLogUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SendLogUpdateManyWithWhereWithoutUserInput = {
+    where: SendLogScalarWhereInput
+    data: XOR<SendLogUpdateManyMutationInput, SendLogUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SendLogScalarWhereInput = {
+    AND?: SendLogScalarWhereInput | SendLogScalarWhereInput[]
+    OR?: SendLogScalarWhereInput[]
+    NOT?: SendLogScalarWhereInput | SendLogScalarWhereInput[]
+    id?: StringFilter<"SendLog"> | string
+    userId?: StringFilter<"SendLog"> | string
+    templateSlug?: StringFilter<"SendLog"> | string
+    sentAt?: DateTimeFilter<"SendLog"> | Date | string
+  }
+
+  export type UserCreateWithoutBehaviorEventsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phone?: string | null
+    passwordHash: string
+    contactMethod: string
+    role?: string
+    createdAt?: Date | string
+    lessonProgress?: LessonProgressCreateNestedManyWithoutUserInput
+    sendLogs?: SendLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutBehaviorEventsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phone?: string | null
+    passwordHash: string
+    contactMethod: string
+    role?: string
+    createdAt?: Date | string
+    lessonProgress?: LessonProgressUncheckedCreateNestedManyWithoutUserInput
+    sendLogs?: SendLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutBehaviorEventsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutBehaviorEventsInput, UserUncheckedCreateWithoutBehaviorEventsInput>
+  }
+
+  export type UserUpsertWithoutBehaviorEventsInput = {
+    update: XOR<UserUpdateWithoutBehaviorEventsInput, UserUncheckedUpdateWithoutBehaviorEventsInput>
+    create: XOR<UserCreateWithoutBehaviorEventsInput, UserUncheckedCreateWithoutBehaviorEventsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutBehaviorEventsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutBehaviorEventsInput, UserUncheckedUpdateWithoutBehaviorEventsInput>
+  }
+
+  export type UserUpdateWithoutBehaviorEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    contactMethod?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lessonProgress?: LessonProgressUpdateManyWithoutUserNestedInput
+    sendLogs?: SendLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutBehaviorEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    contactMethod?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lessonProgress?: LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+    sendLogs?: SendLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type LessonCreateWithoutModuleInput = {
@@ -7313,6 +13034,8 @@ export namespace Prisma {
     contactMethod: string
     role?: string
     createdAt?: Date | string
+    behaviorEvents?: BehaviorEventCreateNestedManyWithoutUserInput
+    sendLogs?: SendLogCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLessonProgressInput = {
@@ -7324,6 +13047,8 @@ export namespace Prisma {
     contactMethod: string
     role?: string
     createdAt?: Date | string
+    behaviorEvents?: BehaviorEventUncheckedCreateNestedManyWithoutUserInput
+    sendLogs?: SendLogUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLessonProgressInput = {
@@ -7376,6 +13101,8 @@ export namespace Prisma {
     contactMethod?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    behaviorEvents?: BehaviorEventUpdateManyWithoutUserNestedInput
+    sendLogs?: SendLogUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLessonProgressInput = {
@@ -7387,6 +13114,8 @@ export namespace Prisma {
     contactMethod?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    behaviorEvents?: BehaviorEventUncheckedUpdateManyWithoutUserNestedInput
+    sendLogs?: SendLogUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type LessonUpsertWithoutLessonProgressInput = {
@@ -7420,6 +13149,74 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
   }
 
+  export type UserCreateWithoutSendLogsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phone?: string | null
+    passwordHash: string
+    contactMethod: string
+    role?: string
+    createdAt?: Date | string
+    lessonProgress?: LessonProgressCreateNestedManyWithoutUserInput
+    behaviorEvents?: BehaviorEventCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSendLogsInput = {
+    id?: string
+    name: string
+    email?: string | null
+    phone?: string | null
+    passwordHash: string
+    contactMethod: string
+    role?: string
+    createdAt?: Date | string
+    lessonProgress?: LessonProgressUncheckedCreateNestedManyWithoutUserInput
+    behaviorEvents?: BehaviorEventUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSendLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSendLogsInput, UserUncheckedCreateWithoutSendLogsInput>
+  }
+
+  export type UserUpsertWithoutSendLogsInput = {
+    update: XOR<UserUpdateWithoutSendLogsInput, UserUncheckedUpdateWithoutSendLogsInput>
+    create: XOR<UserCreateWithoutSendLogsInput, UserUncheckedCreateWithoutSendLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSendLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSendLogsInput, UserUncheckedUpdateWithoutSendLogsInput>
+  }
+
+  export type UserUpdateWithoutSendLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    contactMethod?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lessonProgress?: LessonProgressUpdateManyWithoutUserNestedInput
+    behaviorEvents?: BehaviorEventUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSendLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    contactMethod?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lessonProgress?: LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+    behaviorEvents?: BehaviorEventUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type LessonProgressCreateManyUserInput = {
     id?: string
     lessonId: string
@@ -7427,6 +13224,20 @@ export namespace Prisma {
     startedAt?: Date | string | null
     completedAt?: Date | string | null
     timeSpent?: number
+  }
+
+  export type BehaviorEventCreateManyUserInput = {
+    id?: string
+    event: string
+    lessonId?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type SendLogCreateManyUserInput = {
+    id?: string
+    templateSlug: string
+    sentAt?: Date | string
   }
 
   export type LessonProgressUpdateWithoutUserInput = {
@@ -7454,6 +13265,48 @@ export namespace Prisma {
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeSpent?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BehaviorEventUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event?: StringFieldUpdateOperationsInput | string
+    lessonId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BehaviorEventUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event?: StringFieldUpdateOperationsInput | string
+    lessonId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BehaviorEventUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event?: StringFieldUpdateOperationsInput | string
+    lessonId?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SendLogUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateSlug?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SendLogUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateSlug?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SendLogUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateSlug?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LessonCreateManyModuleInput = {

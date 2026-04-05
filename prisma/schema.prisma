@@ -8,15 +8,27 @@ datasource db {
 }
 
 model User {
-  id             String           @id @default(cuid())
-  name           String
-  email          String?          @unique
-  phone          String?          @unique
-  passwordHash   String
-  contactMethod  String
-  role           String           @default("student")
-  createdAt      DateTime         @default(now())
-  lessonProgress LessonProgress[]
+  id              String           @id @default(cuid())
+  name            String
+  email           String?          @unique
+  phone           String?          @unique
+  passwordHash    String
+  contactMethod   String
+  role            String           @default("student")
+  createdAt       DateTime         @default(now())
+  lessonProgress  LessonProgress[]
+  behaviorEvents  BehaviorEvent[]
+  sendLogs        SendLog[]
+}
+
+model BehaviorEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  event     String
+  lessonId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model Module {
@@ -51,4 +63,33 @@ model LessonProgress {
   lesson      Lesson    @relation(fields: [lessonId], references: [id])
 
   @@unique([userId, lessonId])
+}
+
+model EmailTemplate {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  channel      String   @default("email")
+  triggerEvent String
+  subject      String
+  html         String
+  delayDays    Int      @default(0)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model SendLog {
+  id           String   @id @default(cuid())
+  userId       String
+  templateSlug String
+  sentAt       DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, templateSlug, sentAt])
 }
